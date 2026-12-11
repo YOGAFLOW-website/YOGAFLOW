@@ -1,0 +1,72 @@
+:root {
+  --bg-cream: #f4f5e4;
+  --bg-dark-teal: #132b2b;
+  --bg-deep-teal: #0e2121;
+  --sage-heading: #5c7c74;
+  --sage-body: #66827a;
+  --sage-icon: #8ea39b;
+  --plum-heading: #88708d;
+  --plum-card: #7b6982;
+  --plum-border: #7c6a82;
+  --plum-body: #79727c;
+  --sand-light: #ebe4cc;
+  --sand-mid: #e2d5b7;
+  --sand-deep: #d9c8a5;
+  --footer-text: #dce3dd;
+  --footer-muted: #95a5a1;
+
+  --font-display: 'Dosis', sans-serif;
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Nunito Sans', sans-serif;
+  --font-hand: 'Reenie Beanie', 'Caveat', cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark-teal);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--sage-body);
+  background-color: var(--bg-cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-container {
+  width: 80%;
+  max-width: 1536px;
+  margin-inline: auto;
+}
+
+@media (max-width: 1100px) {
+  .site-container {
+    width: 90%;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    width: 92%;
+  }
+}
