@@ -5,9 +5,9 @@ export function VijnanaLogo({ className = '', size = 'md' }) {
     <a
       href="#home"
       className={`vijnana-logo vijnana-logo--${size} ${className}`}
-      aria-label="Vijñāna Yoga Home"
+      aria-label="YOGAFLOW Home"
     >
-      <span className="vijnana-logo__top">Vijñāna</span>
+      <span className="vijnana-logo__top">YOGA</span>
       <span className="vijnana-logo__bottom">
         <svg
           className="vijnana-logo__emblem"
@@ -56,7 +56,7 @@ export function VijnanaLogo({ className = '', size = 'md' }) {
             strokeLinecap="round"
           />
         </svg>
-        <span className="vijnana-logo__word">Yoga</span>
+        <span className="vijnana-logo__word">FLOW</span>
       </span>
     </a>
   );

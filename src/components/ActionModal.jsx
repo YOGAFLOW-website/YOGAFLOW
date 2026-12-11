@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 const MODAL_COPY = {
   join: {
-    title: 'Join Vijñāna Yoga',
+    title: 'Join YOGAFLOW',
     subtitle:
       'Begin your journey toward mindful movement, breath awareness, and inner balance.',
     cta: 'Request Enrollment',
@@ -16,7 +16,7 @@ const MODAL_COPY = {
   online: {
     title: 'Online Courses Interest',
     subtitle:
-      'We are initially targeting offline courses, and if interest is high we will bring Vijñāna Yoga online soon.',
+      'We are initially targeting offline courses, and if interest is high we will bring YOGAFLOW online soon.',
     cta: 'Count Me In',
   },
   notify: {

@@ -144,7 +144,7 @@ export default function Courses({
         >
           <defs>
             <linearGradient id="skyWarm" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#F4F5E4" />
+              <stop offset="0%" stopColor="#D9E4DC" />
               <stop offset="15%" stopColor="#EBE2C8" />
               <stop offset="32%" stopColor="#DFCEAE" />
               <stop offset="56%" stopColor="#5D4D5E" />
@@ -167,10 +167,10 @@ export default function Courses({
           {/* Base sky-to-forest background */}
           <rect width="1920" height="1900" fill="url(#skyWarm)" />
 
-          {/* Rolling sand-cream transition hills from About section */}
+          {/* Rolling sand-cream transition hills from lower About section */}
           <path
             d="M0,0 L1920,0 L1920,165 C1730,108 1520,106 1320,162 C1120,218 910,158 700,112 C460,60 210,124 0,182 Z"
-            fill="#F4F5E4"
+            fill="#D9E4DC"
           />
           <path
             d="M0,178 C230,85 480,68 720,130 C950,188 1130,78 1360,108 C1580,136 1760,176 1920,142 L1920,320 L0,320 Z"

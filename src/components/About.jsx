@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { SocialIcons } from './Icons';
 
 const CHAKRAS = [
@@ -115,24 +115,58 @@ const GOLD_SPARKLES = [
   { x: 248, y: 448, r: 1.5, o: 0.55 },
 ];
 
-function ChakraRing({ cx, cy, r, active }) {
+function ChakraRing({ cx, cy, r, active, glowId, goldId }) {
   return (
     <g
       className={`chakra-ring ${active ? 'is-active' : ''}`}
       style={{ transformOrigin: `${cx}px ${cy}px` }}
     >
-      <circle cx={cx} cy={cy} r={r * 1.35} fill="url(#chakraGlow)" />
-      <circle cx={cx} cy={cy} r={r} fill="url(#chakraGold)" />
+      <circle cx={cx} cy={cy} r={r * 1.35} fill={`url(#${glowId})`} />
+      <circle cx={cx} cy={cy} r={r} fill={`url(#${goldId})`} />
       <circle cx={cx} cy={cy} r={r * 0.48} fill="#1D1C18" />
     </g>
   );
 }
 
-export default function About() {
+export default function About({
+  id = 'about',
+  variantClass = '',
+  bgColor = '#F4F5E4',
+  topWaveFrom = null,
+}) {
   const [activeChakra, setActiveChakra] = useState(null);
+  const uid = useId().replace(/:/g, '');
+  const glowId = `chakraGlow-${uid}`;
+  const goldId = `chakraGold-${uid}`;
+  const silhouetteGradId = `silhouetteGrad-${uid}`;
+  const marbleTextureId = `marbleTexture-${uid}`;
 
   return (
-    <section id="about" className="about">
+    <section
+      id={id}
+      className={`about ${variantClass}`.trim()}
+      style={{ '--about-bg': bgColor }}
+    >
+      {topWaveFrom && (
+        <div className="about__top-wave" aria-hidden="true">
+          <svg
+            viewBox="0 0 1920 150"
+            preserveAspectRatio="none"
+            className="about__top-wave-svg"
+          >
+            <rect width="1920" height="150" fill={topWaveFrom} />
+            <path
+              d="M0,78 C240,126 480,32 780,68 C1080,104 1360,124 1640,72 C1765,49 1855,58 1920,76 L1920,150 L0,150 Z"
+              fill={bgColor}
+              opacity="0.45"
+            />
+            <path
+              d="M0,96 C260,44 540,126 860,92 C1160,60 1440,34 1710,82 C1805,98 1875,104 1920,96 L1920,150 L0,150 Z"
+              fill={bgColor}
+            />
+          </svg>
+        </div>
+      )}
       <div className="site-container about__grid">
         {/* Left Column: Chakra Silhouette + Vertical Social Icons */}
         <div className="about__visual">
@@ -147,23 +181,23 @@ export default function About() {
             aria-label="Standing yogi silhouette illustrating the seven chakras"
           >
             <defs>
-              <radialGradient id="chakraGlow" cx="50%" cy="50%" r="50%">
+              <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#F5CF6B" stopOpacity="0.65" />
                 <stop offset="65%" stopColor="#D19C35" stopOpacity="0.22" />
                 <stop offset="100%" stopColor="#D19C35" stopOpacity="0" />
               </radialGradient>
-              <radialGradient id="chakraGold" cx="50%" cy="50%" r="50%">
+              <radialGradient id={goldId} cx="50%" cy="50%" r="50%">
                 <stop offset="32%" stopColor="#262119" />
                 <stop offset="52%" stopColor="#F3CD68" />
                 <stop offset="78%" stopColor="#C98E29" />
                 <stop offset="100%" stopColor="#6D4B16" stopOpacity="0.85" />
               </radialGradient>
-              <linearGradient id="silhouetteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id={silhouetteGradId} x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#1B1E1D" />
                 <stop offset="50%" stopColor="#252826" />
                 <stop offset="100%" stopColor="#171A19" />
               </linearGradient>
-              <filter id="marbleTexture" x="-5%" y="-5%" width="110%" height="110%">
+              <filter id={marbleTextureId} x="-5%" y="-5%" width="110%" height="110%">
                 <feTurbulence
                   type="fractalNoise"
                   baseFrequency="0.035"
@@ -194,7 +228,7 @@ export default function About() {
             ))}
 
             {/* Standing Yogi Woman Side-Profile Silhouette (Anjali Mudra) */}
-            <g filter="url(#marbleTexture)">
+            <g filter={`url(#${marbleTextureId})`}>
               <path
                 d="
                   M266,42
@@ -241,15 +275,15 @@ export default function About() {
                   C233,83 238,77 240,70
                   C241,56 250,42 266,42 Z
                 "
-                fill="url(#silhouetteGrad)"
+                fill={`url(#${silhouetteGradId})`}
               />
             </g>
 
-            {/* Subtle warm-cream inner arm highlight line matching screenshot */}
+            {/* Subtle inner arm highlight line matching panel background */}
             <path
               d="M196,184 C199,208 204,234 214,251 C222,262 238,262 252,250 C264,238 269,218 271,203"
               fill="none"
-              stroke="#F4F5E4"
+              stroke={bgColor}
               strokeWidth="2.4"
               strokeLinecap="round"
             />
@@ -269,6 +303,8 @@ export default function About() {
                 cy={c.cy}
                 r={c.ringRadius}
                 active={activeChakra === c.id}
+                glowId={glowId}
+                goldId={goldId}
               />
             ))}
             {LOWER_RINGS.map((ring, idx) => (
@@ -278,6 +314,8 @@ export default function About() {
                 cy={ring.cy}
                 r={ring.r}
                 active={false}
+                glowId={glowId}
+                goldId={goldId}
               />
             ))}
 

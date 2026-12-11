@@ -54,7 +54,7 @@ export default function Hero({ scrollY, onJoinClick }) {
         className="hero__center"
         style={{ transform: `translate3d(0, ${parallaxText}px, 0)` }}
       >
-        <h1 className="hero__title">Vijñāna Yoga</h1>
+        <h1 className="hero__title">YOGAFLOW</h1>
         <p className="hero__subtitle">Yoga for a Complete You</p>
       </div>
 

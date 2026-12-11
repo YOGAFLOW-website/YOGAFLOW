@@ -30,6 +30,12 @@ export default function App() {
       <Hero scrollY={scrollY} onJoinClick={() => setActiveModal('join')} />
       <main>
         <About />
+        <About
+          id="about-slide-2"
+          variantClass="about--second"
+          bgColor="#D9E4DC"
+          topWaveFrom="#F4F5E4"
+        />
         <Courses
           scrollY={scrollY}
           onLearnMore={() => setActiveModal('youngYogis')}

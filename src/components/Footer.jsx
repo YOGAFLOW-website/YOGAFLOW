@@ -46,7 +46,7 @@ export default function Footer({ onOpenYoungYogis }) {
         {/* Right Newsletter Form */}
         <div className="footer__newsletter">
           <p className="footer__newsletter-label">
-            Stay upto date with Vijnana Yoga Newsletter
+            Stay upto date with YOGAFLOW Newsletter
           </p>
           <form className="footer__form" onSubmit={handleSubmit}>
             <input
@@ -55,7 +55,7 @@ export default function Footer({ onOpenYoungYogis }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your e-mail address here..."
-              aria-label="Email address for Vijnana Yoga Newsletter"
+              aria-label="Email address for YOGAFLOW Newsletter"
               className="footer__input"
             />
             <button type="submit" className="footer__subscribe-btn">
@@ -64,13 +64,13 @@ export default function Footer({ onOpenYoungYogis }) {
           </form>
           {subscribed && (
             <p className="footer__status" role="status">
-              Thank you for subscribing to Vijñāna Yoga updates.
+              Thank you for subscribing to YOGAFLOW updates.
             </p>
           )}
         </div>
       </div>
 
-      <div className="footer__copyright">Vijnana Yoga © 2022</div>
+      <div className="footer__copyright">YOGAFLOW © 2022</div>
     </footer>
   );
 }
