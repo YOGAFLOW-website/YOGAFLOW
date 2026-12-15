@@ -2,7 +2,7 @@ import React from 'react';
 import heroBg from '../assets/hero-meditation.jpg';
 import { VijnanaLogo } from './Icons';
 
-export default function Hero({ scrollY, onJoinClick }) {
+export default function Hero({ scrollY, onJoinClick, onAboutClick, onContactClick }) {
   const parallaxBg = Math.min(scrollY * 0.25, 160);
   const parallaxText = Math.min(scrollY * 0.14, 90);
 
@@ -29,13 +29,28 @@ export default function Hero({ scrollY, onJoinClick }) {
           <a href="#home" className="hero__link">
             Home
           </a>
-          <a href="#about" className="hero__link">
+          <a
+            href="#/about"
+            className="hero__link"
+            onClick={(e) => {
+              if (onAboutClick) {
+                e.preventDefault();
+                onAboutClick();
+              }
+            }}
+          >
             About
           </a>
-          <a href="#courses" className="hero__link">
-            Courses
-          </a>
-          <a href="#contact" className="hero__link">
+          <a
+            href="#/contact"
+            className="hero__link"
+            onClick={(e) => {
+              if (onContactClick) {
+                e.preventDefault();
+                onContactClick();
+              }
+            }}
+          >
             Contact
           </a>
         </nav>
@@ -56,6 +71,17 @@ export default function Hero({ scrollY, onJoinClick }) {
       >
         <h1 className="hero__title">YOGAFLOW</h1>
         <p className="hero__subtitle">Yoga for a Complete You</p>
+        <button
+          type="button"
+          className="hero__cta-btn"
+          onClick={() => {
+            document
+              .getElementById('courses')
+              ?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        >
+          Try Our First Product
+        </button>
       </div>
 
       {/* Multi-layered Organic Wave Divider */}
