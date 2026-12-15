@@ -1582,9 +1582,11 @@
   margin-block: 4px;
 }
 
-.flashcard-pose-svg {
+.flashcard-pose-svg,
+.flashcard-pose-img {
   width: 100%;
-  height: auto;
+  max-height: 165px;
+  object-fit: contain;
   display: block;
 }
 
@@ -2054,9 +2056,9 @@
   transform: scale(0.96);
 }
 
-.stage-char-svg {
+.stage-char-img {
   width: 100%;
-  max-width: clamp(145px, 19vw, 240px);
+  max-width: clamp(175px, 21vw, 270px);
   height: auto;
   display: block;
 }

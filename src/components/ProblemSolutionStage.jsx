@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { SocialIcons } from './Icons';
+import charLeftImg from '../assets/characters/char-left.png';
+import charRightImg from '../assets/characters/char-right.png';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -67,118 +69,21 @@ const DIALOGUE_STEPS = [
 
 function PractitionerCharacter() {
   return (
-    <svg
-      viewBox="0 0 300 360"
-      className="stage-char-svg"
-      role="img"
-      aria-label="Practitioner sharing back and neck posture problems"
-    >
-      <circle cx="150" cy="195" r="118" fill="rgba(92, 124, 116, 0.12)" />
-      <rect x="44" y="312" width="212" height="11" rx="5.5" fill="#5c7c74" />
-      <path
-        d="M88,288 C70,292 66,310 84,314 L216,314 C234,310 230,292 212,288 L150,276 Z"
-        fill="#2e4a47"
-      />
-      <path
-        d="M116,172 C116,158 130,148 150,148 C170,148 184,158 184,172 L190,284 L110,284 Z"
-        fill="#5c7c74"
-      />
-      <rect x="140" y="126" width="20" height="24" rx="9" fill="#e8b89a" />
-      <circle
-        cx="150"
-        cy="138"
-        r="16"
-        fill="none"
-        stroke="#c96b4b"
-        strokeWidth="2.5"
-        strokeDasharray="4 4"
-      />
-      {/* Head facing slightly right toward center */}
-      <circle cx="148" cy="102" r="27" fill="#f0c3a6" />
-      <path
-        d="M121,100 C121,78 135,69 152,69 C168,69 177,82 175,98 C166,89 154,86 140,89 C132,91 126,95 121,100 Z"
-        fill="#1c2a29"
-      />
-      <path d="M137,102 Q142,100 146,102" stroke="#1c2a29" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M156,102 Q160,100 164,102" stroke="#1c2a29" strokeWidth="2" fill="none" strokeLinecap="round" />
-      {/* Open speaking mouth */}
-      <ellipse cx="154" cy="115" rx="4.5" ry="3.2" fill="#8c543e" />
-
-      <path
-        d="M180,178 L200,198 L172,144"
-        fill="none"
-        stroke="#e8b89a"
-        strokeWidth="14"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M120,178 L96,232 L110,282"
-        fill="none"
-        stroke="#e8b89a"
-        strokeWidth="14"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <img
+      src={charLeftImg}
+      alt="Practitioner sharing back and neck posture problems"
+      className="stage-char-img"
+    />
   );
 }
 
 function GuideCharacter() {
   return (
-    <svg
-      viewBox="0 0 300 360"
-      className="stage-char-svg"
-      role="img"
-      aria-label="YogaFlow guide introducing YogaFlow and AI posture correction"
-    >
-      <circle cx="150" cy="195" r="118" fill="rgba(61, 93, 86, 0.14)" />
-      <rect x="44" y="312" width="212" height="11" rx="5.5" fill="#132b2b" />
-      <path
-        d="M88,288 C70,292 66,310 84,314 L216,314 C234,310 230,292 212,288 L150,276 Z"
-        fill="#132b2b"
-      />
-      <path
-        d="M116,172 C116,158 130,148 150,148 C170,148 184,158 184,172 L190,284 L110,284 Z"
-        fill="#3d5d56"
-      />
-      <rect x="140" y="126" width="20" height="24" rx="9" fill="#eab998" />
-      <circle
-        cx="150"
-        cy="138"
-        r="16"
-        fill="none"
-        stroke="#4ade94"
-        strokeWidth="2.5"
-      />
-      <circle cx="150" cy="102" r="27" fill="#f2c4a6" />
-      <circle cx="150" cy="68" r="12.5" fill="#132b2b" />
-      <path
-        d="M123,98 C123,78 136,71 150,71 C164,71 177,78 177,98 C166,88 158,85 150,85 C142,85 134,88 123,98 Z"
-        fill="#132b2b"
-      />
-      <path d="M136,102 Q140,105 144,102" stroke="#132b2b" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M156,102 Q160,105 164,102" stroke="#132b2b" strokeWidth="2" fill="none" strokeLinecap="round" />
-      {/* Friendly speaking smile */}
-      <path d="M140,114 Q147,120 155,114" stroke="#8c543e" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-
-      <path
-        d="M118,178 L84,194 L68,172"
-        fill="none"
-        stroke="#eab998"
-        strokeWidth="14"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M182,178 L210,214 L192,228"
-        fill="none"
-        stroke="#eab998"
-        strokeWidth="14"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <img
+      src={charRightImg}
+      alt="YogaFlow guide introducing YogaFlow and AI posture correction"
+      className="stage-char-img"
+    />
   );
 }
 

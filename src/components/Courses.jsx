@@ -1,54 +1,26 @@
 import React, { useState } from 'react';
+import poseWarrior2 from '../assets/poses/pose-warrior2.png';
+import poseCobra from '../assets/poses/pose-cobra.png';
+import poseTree from '../assets/poses/pose-tree.png';
+import poseLotus from '../assets/poses/pose-lotus.png';
 
-function PostureIllustration({ pose }) {
-  switch (pose) {
-    case 'warrior2':
-      return (
-        <svg viewBox="0 0 220 170" className="flashcard-pose-svg" aria-hidden="true">
-          <ellipse cx="110" cy="88" rx="88" ry="66" transform="rotate(-10 110 88)" fill="#D9E4DC" />
-          <circle cx="110" cy="40" r="11" fill="#1F4D55" />
-          <path d="M110 53 L110 96" stroke="#1F4D55" strokeWidth="14" strokeLinecap="round" />
-          <path d="M52 66 L168 66" stroke="#EE7A45" strokeWidth="9" strokeLinecap="round" />
-          <path d="M110 96 L74 142 L62 142" fill="none" stroke="#1F4D55" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M110 96 L146 112 L148 144" fill="none" stroke="#1F4D55" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="42" y1="146" x2="178" y2="146" stroke="#7b6982" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      );
-    case 'cobra':
-      return (
-        <svg viewBox="0 0 220 170" className="flashcard-pose-svg" aria-hidden="true">
-          <ellipse cx="110" cy="88" rx="88" ry="66" transform="rotate(8 110 88)" fill="#D9E4DC" />
-          <circle cx="152" cy="56" r="11" fill="#1F4D55" />
-          <path d="M46 138 Q98 136 124 106 Q142 82 148 68" fill="none" stroke="#1F4D55" strokeWidth="14" strokeLinecap="round" />
-          <path d="M138 86 L142 138" stroke="#EE7A45" strokeWidth="9" strokeLinecap="round" />
-          <line x1="36" y1="142" x2="184" y2="142" stroke="#7b6982" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      );
-    case 'tree':
-      return (
-        <svg viewBox="0 0 220 170" className="flashcard-pose-svg" aria-hidden="true">
-          <ellipse cx="110" cy="88" rx="88" ry="66" transform="rotate(-6 110 88)" fill="#D9E4DC" />
-          <circle cx="110" cy="34" r="11" fill="#1F4D55" />
-          <path d="M110 48 L110 98" stroke="#1F4D55" strokeWidth="14" strokeLinecap="round" />
-          <path d="M110 98 L110 144" stroke="#1F4D55" strokeWidth="10" strokeLinecap="round" />
-          <path d="M110 98 L138 110 L114 120" fill="none" stroke="#1F4D55" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M102 64 L88 42 L110 20 M118 64 L132 42 L110 20" fill="none" stroke="#EE7A45" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="56" y1="146" x2="164" y2="146" stroke="#7b6982" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 220 170" className="flashcard-pose-svg" aria-hidden="true">
-          <ellipse cx="110" cy="88" rx="88" ry="66" transform="rotate(10 110 88)" fill="#D9E4DC" />
-          <circle cx="110" cy="44" r="11" fill="#1F4D55" />
-          <path d="M110 58 L110 106" stroke="#1F4D55" strokeWidth="15" strokeLinecap="round" />
-          <path d="M68 128 Q110 114 152 128 Q110 144 68 128 Z" fill="#EE7A45" />
-          <path d="M98 70 Q76 86 78 112" fill="none" stroke="#1F4D55" strokeWidth="8" strokeLinecap="round" />
-          <path d="M122 70 Q144 86 142 112" fill="none" stroke="#1F4D55" strokeWidth="8" strokeLinecap="round" />
-          <line x1="48" y1="144" x2="172" y2="144" stroke="#7b6982" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      );
-  }
+const POSE_IMAGES = {
+  warrior2: poseWarrior2,
+  cobra: poseCobra,
+  tree: poseTree,
+  lotus: poseLotus,
+};
+
+function PostureIllustration({ pose, poseName }) {
+  return (
+    <img
+      src={POSE_IMAGES[pose]}
+      alt={poseName}
+      loading="lazy"
+      decoding="async"
+      className="flashcard-pose-img"
+    />
+  );
 }
 
 const FLASHCARDS = [
@@ -288,7 +260,7 @@ export default function Courses({
                         </div>
 
                         <div className="course-flip-card__illustration">
-                          <PostureIllustration pose={card.pose} />
+                          <PostureIllustration pose={card.pose} poseName={card.poseName} />
                         </div>
 
                         <div>
