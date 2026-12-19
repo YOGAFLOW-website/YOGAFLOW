@@ -106,12 +106,23 @@
 .hero {
   position: relative;
   width: 100%;
-  height: clamp(640px, 54vw, 1040px);
+  --hero-wave-h: clamp(110px, 11vw, 180px);
+  min-height: calc(100vh + var(--hero-wave-h));
+  min-height: calc(100svh + var(--hero-wave-h));
+  padding-bottom: var(--hero-wave-h);
   overflow: hidden;
   background-color: #163335;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+}
+
+.hero__stage {
+  position: relative;
+  z-index: 6;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 
 .hero__bg-wrap {
@@ -125,9 +136,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 36%;
+  object-position: center 40%;
   display: block;
-  filter: saturate(0.9) brightness(0.95);
+  filter: saturate(0.92) brightness(0.95);
 }
 
 .hero__scrim {
@@ -217,8 +228,9 @@
   position: relative;
   z-index: 6;
   text-align: center;
-  margin-top: clamp(48px, 5.8vw, 110px);
+  margin-block: auto;
   padding-inline: 20px;
+  padding-bottom: clamp(48px, 7vh, 110px);
   will-change: transform;
 }
 
@@ -242,13 +254,15 @@
   text-shadow: 0 2px 16px rgba(10, 26, 26, 0.48);
 }
 
-/* Multi-layered Organic Wave Divider */
+/* Multi-layered Organic Wave Divider (sits below the initial 100svh screen) */
 .hero__waves {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
   z-index: 8;
   width: 100%;
-  height: clamp(120px, 13.5vw, 260px);
-  margin-bottom: -2px;
+  height: var(--hero-wave-h);
   pointer-events: none;
 }
 
@@ -393,8 +407,13 @@
 .courses {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(150px, 14.5vw, 275px);
-  padding-bottom: clamp(64px, 6.2vw, 120px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(32px, 4.2vh, 64px);
+  padding-bottom: clamp(24px, 3.2vh, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background-color: var(--bg-dark-teal);
 }
 
@@ -403,6 +422,16 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
+}
+
+.courses__landscape::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background: linear-gradient(180deg, rgba(19, 43, 43, 0) 0%, #132b2b 100%);
 }
 
 .courses__landscape-svg {
@@ -535,45 +564,61 @@
 
 /* Full-width Dual-Column Card */
 .courses__wide-card {
-  margin-top: clamp(46px, 4.4vw, 84px);
+  margin-top: clamp(14px, 2vh, 26px);
   background-color: var(--bg-cream);
-  border-radius: 12px;
-  padding: clamp(7px, 0.55vw, 10px);
-  box-shadow: 0 22px 48px rgba(7, 20, 20, 0.45);
+  border-radius: 14px;
+  padding: 7px;
+  box-shadow: 0 22px 48px rgba(7, 20, 20, 0.42);
 }
 
 .courses__wide-inner {
-  border: 1.5px solid var(--plum-border);
-  border-radius: 7px;
-  padding: clamp(26px, 2.3vw, 44px) clamp(28px, 3.2vw, 62px);
+  border: 1.5px solid rgba(124, 106, 130, 0.42);
+  border-radius: 9px;
+  padding: clamp(14px, 1.8vh, 22px) clamp(20px, 2.5vw, 38px);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(30px, 4.5vw, 84px);
+  gap: clamp(20px, 2.8vw, 44px);
 }
 
 .courses__wide-col {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+.courses__wide-col:first-child {
+  padding-right: clamp(20px, 2.8vw, 44px);
+  border-right: 1px solid rgba(124, 106, 130, 0.22);
+}
+
+.courses__wide-copy {
+  min-width: 0;
 }
 
 .courses__wide-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(25px, 2.1vw, 40px);
+  font-weight: 500;
+  font-size: clamp(19px, 1.45vw, 25px);
   line-height: 1.15;
   color: var(--plum-card);
 }
 
 .courses__wide-desc {
-  margin-top: clamp(8px, 0.7vw, 14px);
-  margin-bottom: clamp(18px, 1.6vw, 30px);
+  margin-top: 5px;
+  margin-bottom: 0;
   font-family: var(--font-body);
-  font-size: clamp(13px, 1.02vw, 19px);
-  line-height: 1.48;
+  font-size: clamp(12.5px, 0.88vw, 14.5px);
+  line-height: 1.42;
   color: var(--plum-body);
-  max-width: 560px;
+  max-width: 390px;
+}
+
+.courses__wide-card .plum-pill-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 10px 24px;
+  font-size: clamp(13px, 0.9vw, 15px);
 }
 
 /* =====================================================
@@ -817,7 +862,14 @@
 
   .courses__wide-inner {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 20px;
+  }
+
+  .courses__wide-col:first-child {
+    padding-right: 0;
+    padding-bottom: 20px;
+    border-right: none;
+    border-bottom: 1px solid rgba(124, 106, 130, 0.22);
   }
 
   .footer__main {
@@ -832,7 +884,12 @@
 
 @media (max-width: 640px) {
   .hero {
-    height: 540px;
+    --hero-wave-h: 82px;
+    min-height: calc(max(540px, 100svh) + var(--hero-wave-h));
+  }
+
+  .hero__stage {
+    min-height: max(540px, 100svh);
   }
 
   .hero__links {
@@ -1434,22 +1491,30 @@
    ===================================================== */
 .flashcards-header-row {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
 }
 
 .flashcards-header-row .courses__heading {
   text-align: left;
-  margin-bottom: 6px;
+  font-size: clamp(30px, 3vw, 48px);
+  color: #6b5474;
+  margin-bottom: 0;
 }
 
 .flashcards-subtitle {
-  font-size: 0.94rem;
-  color: #ede6dc;
-  text-shadow: 0 1px 10px rgba(13, 30, 30, 0.45);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #5b4963;
+  background: rgba(244, 245, 228, 0.84);
+  border: 1px solid rgba(124, 106, 130, 0.26);
+  padding: 7px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(19, 43, 43, 0.08);
 }
 
 .flashcards-controls {
@@ -1807,8 +1872,8 @@
   position: relative;
   height: 100vh;
   min-height: 620px;
-  padding-top: clamp(24px, 3.5vh, 44px);
-  padding-bottom: clamp(74px, 9.5vh, 110px);
+  padding-top: clamp(16px, 2.2vh, 32px);
+  padding-bottom: clamp(56px, 7.5vh, 92px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1830,7 +1895,7 @@
 
 .convo-stage__header {
   text-align: center;
-  margin-bottom: clamp(18px, 3vh, 34px);
+  margin-bottom: clamp(16px, 2.4vh, 28px);
 }
 
 .convo-stage__heading {
@@ -1852,6 +1917,7 @@
 .cloud-wrap {
   width: min(620px, 90vw);
   margin-inline: auto;
+  padding-top: 44px;
   position: relative;
   z-index: 6;
 }
@@ -2057,8 +2123,9 @@
 }
 
 .stage-char-img {
-  width: 100%;
-  max-width: clamp(175px, 21vw, 270px);
+  width: auto;
+  max-width: min(100%, clamp(165px, 20vw, 260px));
+  max-height: 30vh;
   height: auto;
   display: block;
 }
@@ -2772,27 +2839,58 @@
 .course-flip-card--static {
   flex: none;
   width: 100%;
-  height: clamp(350px, 28vw, 410px);
+  height: clamp(295px, 46vh, 365px);
+}
+
+.course-flip-card--static .course-flip-card__face {
+  border-radius: 14px;
+  padding: 7px;
+  box-shadow: 0 18px 38px rgba(10, 26, 26, 0.3);
 }
 
 .course-flip-card--static .course-card__inner {
   min-height: 0;
   height: 100%;
-  padding: clamp(18px, 1.6vw, 26px) clamp(14px, 1.3vw, 22px);
+  border: 1.5px solid rgba(124, 106, 130, 0.42);
+  border-radius: 9px;
+  padding: clamp(14px, 1.6vh, 20px) clamp(12px, 1.2vw, 18px);
+}
+
+.course-flip-card--static .course-flip-card__badge {
+  font-size: 0.69rem;
+  padding: 4px 10px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .course-flip-card--static .course-card__title {
-  font-size: clamp(20px, 1.65vw, 28px);
+  font-size: clamp(18px, 1.4vw, 24px);
 }
 
 .course-flip-card--static .course-flip-card__illustration {
-  width: min(160px, 78%);
+  width: min(155px, 76%);
+}
+
+.course-flip-card--static .flashcard-pose-img {
+  max-height: clamp(118px, 19vh, 158px);
+}
+
+.course-flip-card--static .course-flip-card__cue {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  opacity: 0.78;
 }
 
 .course-flip-card--static .course-card__desc--wide {
-  font-size: clamp(12.5px, 0.92vw, 14.5px);
-  line-height: 1.48;
+  margin-top: 8px;
+  font-size: clamp(12.2px, 0.86vw, 14px);
+  line-height: 1.44;
   max-width: 100%;
+}
+
+.course-flip-card--static .plum-pill-btn {
+  padding: 8px 24px;
+  font-size: 13.5px;
 }
 
 /* =====================================================
@@ -2843,11 +2941,7 @@
   }
 
   .hero__center {
-    margin-top: 22px;
-  }
-
-  .hero__waves {
-    height: 82px;
+    padding-bottom: 40px;
   }
 
   .flashcards-static-grid {
@@ -2878,7 +2972,12 @@
   }
 
   .courses {
-    padding-top: 110px;
+    padding-top: 64px;
+  }
+
+  .courses__wide-col {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .courses__wide-inner {

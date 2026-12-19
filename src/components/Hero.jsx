@@ -1,5 +1,5 @@
 import React from 'react';
-import heroBg from '../assets/hero-meditation.jpg';
+import heroBg from '../assets/hero-rishikesh.jpg';
 import { VijnanaLogo } from './Icons';
 
 export default function Hero({ scrollY, onJoinClick, onAboutClick, onContactClick }) {
@@ -15,76 +15,78 @@ export default function Hero({ scrollY, onJoinClick, onAboutClick, onContactClic
       >
         <img
           src={heroBg}
-          alt="Meditating silhouette under a glowing moon"
+          alt="Meditating yogi overlooking the Ganga river, suspension bridge, and temple ghats in Rishikesh"
           className="hero__bg-img"
         />
         <div className="hero__scrim" />
       </div>
 
-      {/* Top Navigation */}
-      <header className="hero__nav site-container">
-        <VijnanaLogo size="md" />
+      <div className="hero__stage">
+        {/* Top Navigation */}
+        <header className="hero__nav site-container">
+          <VijnanaLogo size="md" />
 
-        <nav className="hero__links" aria-label="Primary Navigation">
-          <a href="#home" className="hero__link">
-            Home
-          </a>
-          <a
-            href="#/about"
-            className="hero__link"
-            onClick={(e) => {
-              if (onAboutClick) {
-                e.preventDefault();
-                onAboutClick();
-              }
+          <nav className="hero__links" aria-label="Primary Navigation">
+            <a href="#home" className="hero__link">
+              Home
+            </a>
+            <a
+              href="#/about"
+              className="hero__link"
+              onClick={(e) => {
+                if (onAboutClick) {
+                  e.preventDefault();
+                  onAboutClick();
+                }
+              }}
+            >
+              About
+            </a>
+            <a
+              href="#/contact"
+              className="hero__link"
+              onClick={(e) => {
+                if (onContactClick) {
+                  e.preventDefault();
+                  onContactClick();
+                }
+              }}
+            >
+              Contact
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            className="hero__join-btn"
+            onClick={onJoinClick}
+          >
+            Join Now
+          </button>
+        </header>
+
+        {/* Center Hero Title */}
+        <div
+          className="hero__center"
+          style={{ transform: `translate3d(0, ${parallaxText}px, 0)` }}
+        >
+          <h1 className="hero__title">YOGAFLOW</h1>
+          <p className="hero__subtitle">Yoga for a Complete You</p>
+          <button
+            type="button"
+            className="hero__cta-btn"
+            onClick={() => {
+              document
+                .getElementById('courses')
+                ?.scrollIntoView({ behavior: 'smooth' });
             }}
           >
-            About
-          </a>
-          <a
-            href="#/contact"
-            className="hero__link"
-            onClick={(e) => {
-              if (onContactClick) {
-                e.preventDefault();
-                onContactClick();
-              }
-            }}
-          >
-            Contact
-          </a>
-        </nav>
-
-        <button
-          type="button"
-          className="hero__join-btn"
-          onClick={onJoinClick}
-        >
-          Join Now
-        </button>
-      </header>
-
-      {/* Center Hero Title */}
-      <div
-        className="hero__center"
-        style={{ transform: `translate3d(0, ${parallaxText}px, 0)` }}
-      >
-        <h1 className="hero__title">YOGAFLOW</h1>
-        <p className="hero__subtitle">Yoga for a Complete You</p>
-        <button
-          type="button"
-          className="hero__cta-btn"
-          onClick={() => {
-            document
-              .getElementById('courses')
-              ?.scrollIntoView({ behavior: 'smooth' });
-          }}
-        >
-          Try Our First Product
-        </button>
+            Try Our First Product
+          </button>
+        </div>
       </div>
 
-      {/* Multi-layered Organic Wave Divider */}
+      {/* Multi-layered Organic Wave Divider placed below the 100svh fold */}
       <div className="hero__waves" aria-hidden="true">
         <svg
           viewBox="0 0 1920 260"

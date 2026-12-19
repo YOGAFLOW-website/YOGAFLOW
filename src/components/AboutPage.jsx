@@ -129,7 +129,7 @@ const FOUNDERS = [
   {
     initials: 'PG',
     name: 'Parth Gaur',
-    role: 'Co-Founder · Yoga Flow',
+    role: 'Founder · Yoga Flow',
     bio: 'Grew up in Rishikesh and started Yoga Flow in August 2025 to bring authentic, guided yoga for back and neck pain into every home.',
   },
   {

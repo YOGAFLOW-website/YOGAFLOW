@@ -79,8 +79,8 @@ export default function Courses({
       {/* Preserved Full-bleed Illustrated Mountain & Cliff Landscape */}
       <div className="courses__landscape" aria-hidden="true">
         <svg
-          viewBox="0 0 1920 1900"
-          preserveAspectRatio="xMidYMin slice"
+          viewBox="0 0 1920 1080"
+          preserveAspectRatio="xMidYMid slice"
           className="courses__landscape-svg"
         >
           <defs>
@@ -105,92 +105,81 @@ export default function Courses({
             </linearGradient>
           </defs>
 
-          <rect width="1920" height="1900" fill="url(#skyWarm)" />
+          <rect width="1920" height="1080" fill="url(#skyWarm)" />
 
           <path
-            d="M0,0 L1920,0 L1920,165 C1730,108 1520,106 1320,162 C1120,218 910,158 700,112 C460,60 210,124 0,182 Z"
+            d="M0,0 L1920,0 L1920,120 C1730,78 1520,76 1320,118 C1120,158 910,114 700,82 C460,44 210,90 0,132 Z"
             fill="#D9E4DC"
           />
           <path
-            d="M0,178 C230,85 480,68 720,130 C950,188 1130,78 1360,108 C1580,136 1760,176 1920,142 L1920,320 L0,320 Z"
+            d="M0,128 C230,62 480,50 720,96 C950,138 1130,58 1360,80 C1580,100 1760,128 1920,104 L1920,240 L0,240 Z"
             fill="#EDE5CE"
             opacity="0.72"
           />
           <path
-            d="M0,275 C280,135 590,140 860,222 C1130,302 1400,112 1690,142 C1800,152 1870,182 1920,208 L1920,490 L0,490 Z"
+            d="M0,200 C280,100 590,104 860,164 C1130,222 1400,84 1690,104 C1800,112 1870,134 1920,152 L1920,360 L0,360 Z"
             fill="#E3D4B6"
           />
           <path
-            d="M0,305 C320,235 660,280 1020,265 C1380,250 1650,230 1920,262 L1920,860 L0,860 Z"
+            d="M0,225 C320,175 660,206 1020,196 C1380,186 1650,170 1920,194 L1920,620 L0,620 Z"
             fill="#E4D4B5"
             opacity="0.78"
           />
 
           <g fill="#F0E7D0" opacity="0.74">
-            <path d="M-40,615 Q80,435 240,515 Q360,455 460,540 Q580,505 690,590 L690,760 L-40,760 Z" />
-            <path d="M510,625 Q650,505 790,575 Q920,540 1050,620 L1050,780 L510,780 Z" opacity="0.65" />
-            <path d="M1260,595 Q1430,490 1610,565 Q1760,510 1940,585 L1940,800 L1260,800 Z" opacity="0.58" />
+            <path d="M-40,420 Q80,295 240,350 Q360,308 460,368 Q580,342 690,402 L690,540 L-40,540 Z" />
+            <path d="M510,428 Q650,342 790,392 Q920,368 1050,424 L1050,550 L510,550 Z" opacity="0.65" />
+            <path d="M1260,406 Q1430,332 1610,384 Q1760,346 1940,398 L1940,560 L1260,560 Z" opacity="0.58" />
           </g>
 
           <g style={{ transform: `translate3d(0, ${mountainShift}px, 0)` }}>
-            <polygon points="-40,850 250,560 420,650 510,630 730,850" fill="#947896" />
-            <polygon points="250,560 330,725 510,630 730,850 220,850" fill="#7E6280" opacity="0.72" />
-            <polygon points="1350,910 1660,695 1785,715 1940,610 1940,1040 1200,1040" fill="#977B98" />
-            <polygon points="1660,695 1730,840 1940,730 1940,1040 1440,1040" fill="#7A5F7C" opacity="0.78" />
+            <polygon points="-40,620 250,385 420,460 510,444 730,620" fill="#947896" />
+            <polygon points="250,385 330,520 510,444 730,620 220,620" fill="#7E6280" opacity="0.72" />
+            <polygon points="1350,670 1660,485 1785,502 1940,415 1940,780 1200,780" fill="#977B98" />
+            <polygon points="1660,485 1730,605 1940,515 1940,780 1440,780" fill="#7A5F7C" opacity="0.78" />
             <path
-              d="M520,845 L760,715 L940,780 L1180,700 L1460,835 L1920,765 L1920,1180 L520,1180 Z"
+              d="M520,620 L760,505 L940,560 L1180,492 L1460,610 L1920,550 L1920,900 L520,900 Z"
               fill="#6C5A70"
               opacity="0.88"
             />
-            <ellipse cx="1095" cy="878" rx="150" ry="18" fill="#F0E8CE" opacity="0.75" />
+            <ellipse cx="1095" cy="642" rx="150" ry="15" fill="#F0E8CE" opacity="0.68" />
           </g>
 
           <g fill="none" stroke="#856F80" strokeWidth="2.4" strokeLinecap="round">
-            <path d="M1618,465 Q1628,455 1635,467 Q1643,456 1653,465" />
-            <path d="M1745,432 Q1753,424 1759,434 Q1766,425 1774,432" />
+            <path d="M1618,325 Q1628,315 1635,327 Q1643,316 1653,325" />
+            <path d="M1745,296 Q1753,288 1759,298 Q1766,289 1774,296" />
           </g>
 
           <g fill="#264040" opacity="0.92">
-            <path d="M620,1020 L640,940 L660,1020 Z" />
-            <path d="M675,1035 L702,915 L728,1035 Z" />
-            <path d="M745,1025 L765,950 L785,1025 Z" />
-            <path d="M845,1040 L875,920 L905,1040 Z" />
-            <path d="M1110,1045 L1140,905 L1170,1045 Z" />
-            <path d="M1185,1050 L1210,945 L1235,1050 Z" />
-            <path d="M1265,1065 L1300,910 L1335,1065 Z" />
-            <path d="M1590,1060 L1630,895 L1670,1060 Z" />
-            <path d="M1695,1070 L1735,875 L1775,1070 Z" />
-            <path d="M1795,1065 L1845,840 L1895,1065 Z" />
+            <path d="M620,765 L640,685 L660,765 Z" />
+            <path d="M675,780 L702,660 L728,780 Z" />
+            <path d="M745,770 L765,695 L785,770 Z" />
+            <path d="M845,785 L875,665 L905,785 Z" />
+            <path d="M1110,790 L1140,650 L1170,790 Z" />
+            <path d="M1185,795 L1210,690 L1235,795 Z" />
+            <path d="M1265,805 L1300,655 L1335,805 Z" />
+            <path d="M1590,800 L1630,635 L1670,800 Z" />
+            <path d="M1695,810 L1735,615 L1775,810 Z" />
+            <path d="M1795,805 L1845,585 L1895,805 Z" />
           </g>
 
           <g style={{ transform: `translate3d(0, ${cliffShift}px, 0)` }}>
             <path
-              d="M-20,730 L120,765 L320,710 L585,606 L665,584 L710,606 L755,678 L715,748 L738,815 L690,910 L635,1015 L590,1150 L-20,1150 Z"
+              d="M-20,545 L95,575 L245,530 L420,465 L495,505 L535,585 L490,685 L430,820 L-20,820 Z"
               fill="url(#cliffGrad)"
             />
-            <polygon points="160,780 585,606 665,584 615,665 360,765" fill="#2B4F4C" opacity="0.55" />
-            <polygon points="420,770 665,584 710,606 745,682 675,798 530,830" fill="#142A2A" opacity="0.7" />
+            <polygon points="95,575 420,465 470,520 265,605" fill="#2B4F4C" opacity="0.55" />
             <path
-              d="M0,615 L25,665 L10,675 L45,735 L18,745 L65,815 L25,825 L85,905 L0,920 Z"
+              d="M0,455 L25,505 L10,515 L45,575 L18,585 L65,655 L25,665 L85,745 L0,760 Z"
               fill="#132B2B"
             />
-
-            <g transform="translate(525, 438) scale(1.16)" fill="#183131">
-              <path d="M62,139 L12,163 L4,166 L14,169 L68,145 Z" />
-              <path d="M70,136 L108,122 L119,144 L125,146 L120,151 L110,149 L99,132 L72,143 Z" />
-              <path d="M62,139 C68,126 74,113 75,98 C75,89 72,82 66,76 L76,72 C85,81 88,94 83,109 C79,122 75,131 72,140 Z" />
-              <circle cx="67" cy="69" r="8.2" />
-              <path d="M60,67 C48,68 41,76 46,86 C40,80 37,67 47,61 C53,57 59,60 63,64 Z" />
-              <path d="M68,81 C54,68 41,54 27,40 C25,38 28,35 31,38 C46,50 60,63 73,75 Z" />
-              <path d="M72,78 C59,63 47,47 35,31 C33,29 36,26 39,29 C53,43 65,58 77,73 Z" />
-            </g>
           </g>
 
           <path
-            d="M0,990 C240,1000 480,1040 760,1060 C1060,1080 1380,1040 1680,1050 C1790,1054 1865,1065 1920,1076 L1920,1900 L0,1900 Z"
+            d="M0,740 C240,750 480,785 760,802 C1060,820 1380,785 1680,794 C1790,798 1865,808 1920,818 L1920,1080 L0,1080 Z"
             fill="url(#forestFade)"
           />
-          <rect y="1460" width="1920" height="440" fill="#132B2B" />
+          <rect y="940" width="1920" height="140" fill="#132B2B" />
         </svg>
       </div>
 
@@ -198,17 +187,15 @@ export default function Courses({
       <div className="courses__content site-container">
         <div className="courses__top-area courses__top-area--full">
           <div className="flashcards-header-row">
-            <div>
-              <h2 className="courses__heading">YOGAFLOW</h2>
-              <p className="flashcards-subtitle">
-                <span className="flashcards-hint-desktop">
-                  Hover or click any posture card to flip &amp; read
-                </span>
-                <span className="flashcards-hint-touch">
-                  Tap any posture card to flip &amp; read
-                </span>
-              </p>
-            </div>
+            <h2 className="courses__heading">YOGAFLOW</h2>
+            <p className="flashcards-subtitle">
+              <span className="flashcards-hint-desktop">
+                Hover or click any posture card to flip &amp; read
+              </span>
+              <span className="flashcards-hint-touch">
+                Tap any posture card to flip &amp; read
+              </span>
+            </p>
           </div>
 
           {/* Static 4-Column Grid */}
@@ -326,11 +313,13 @@ export default function Courses({
         <div className="courses__wide-card">
           <div className="courses__wide-inner">
             <div className="courses__wide-col">
-              <h3 className="courses__wide-title">Inayog · Launching Jan 2027</h3>
-              <p className="courses__wide-desc">
-                Our first 8-week AI-guided course for back and neck pain, trained on
-                10 lakh+ images with Vags Club instructors.
-              </p>
+              <div className="courses__wide-copy">
+                <h3 className="courses__wide-title">Inayog · Launching Jan 2027</h3>
+                <p className="courses__wide-desc">
+                  Our first 8-week AI-guided course for back and neck pain, trained on
+                  10 lakh+ images with Vags Club instructors.
+                </p>
+              </div>
               <button
                 type="button"
                 className="plum-pill-btn"
@@ -341,11 +330,13 @@ export default function Courses({
             </div>
 
             <div className="courses__wide-col">
-              <h3 className="courses__wide-title">Join the Early Access List</h3>
-              <p className="courses__wide-desc">
-                Practise in front of your camera with real-time posture correction and
-                weekly progress reports.
-              </p>
+              <div className="courses__wide-copy">
+                <h3 className="courses__wide-title">Join the Early Access List</h3>
+                <p className="courses__wide-desc">
+                  Practise in front of your camera with real-time posture correction and
+                  weekly progress reports.
+                </p>
+              </div>
               <button
                 type="button"
                 className="plum-pill-btn"
