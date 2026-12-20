@@ -105,7 +105,6 @@ export default function App() {
             onContactClick={navigateContact}
           />
           <main>
-            <section className="blank-section" aria-label="Blank section" />
             <Courses
               scrollY={scrollY}
               onLearnMore={() => setActiveModal('youngYogis')}

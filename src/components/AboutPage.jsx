@@ -321,7 +321,7 @@ export default function AboutPage({
               className="hero__link contact-topbar__link is-active"
               onClick={(e) => e.preventDefault()}
             >
-              About
+              About Us
             </a>
             <a
               href="#/contact"
@@ -332,6 +332,16 @@ export default function AboutPage({
               }}
             >
               Contact
+            </a>
+            <a
+              href="#courses"
+              className="hero__link contact-topbar__link"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHomeSection('courses');
+              }}
+            >
+              Our Products
             </a>
           </nav>
 

@@ -164,7 +164,7 @@ export default function ContactPage({
                 onNavigateAbout();
               }}
             >
-              About
+              About Us
             </a>
             <a
               href="#contact"
@@ -172,6 +172,16 @@ export default function ContactPage({
               onClick={(e) => e.preventDefault()}
             >
               Contact
+            </a>
+            <a
+              href="#courses"
+              className="hero__link contact-topbar__link"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHomeSection('courses');
+              }}
+            >
+              Our Products
             </a>
           </nav>
 

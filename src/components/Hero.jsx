@@ -1,22 +1,36 @@
 import React from 'react';
-import heroBg from '../assets/hero-sunrise.jpg';
-import yogaflowWordmark from '../assets/yogaflow-wordmark.png';
-import { VijnanaLogo } from './Icons';
+import heroRishikeshMan from '../assets/hero-rishikesh-man.jpg';
+import yogaflowIcon from '../assets/yogaflow-icon.png';
+import yogaflowWordmarkWhite from '../assets/yogaflow-wordmark-white.png';
 
-export default function Hero({ scrollY, onJoinClick, onAboutClick, onContactClick }) {
-  const parallaxBg = Math.min(scrollY * 0.22, 120);
-  const parallaxText = Math.min(scrollY * 0.1, 56);
+export default function Hero({
+  scrollY = 0,
+  onJoinClick,
+  onAboutClick,
+  onContactClick,
+}) {
+  const parallaxBg = Math.min(scrollY * 0.14, 70);
+
+  const scrollToHome = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const scrollToProducts = (e) => {
+    e.preventDefault();
+    document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section id="home" className="hero hero--wellness">
-      {/* Full-bleed background image covering the complete hero section */}
+    <section id="home" className="hero hero--editorial">
+      {/* Full-bleed background photograph */}
       <div
         className="hero__bg-wrap"
-        style={{ transform: `translate3d(0, ${parallaxBg}px, 0) scale(1.06)` }}
+        style={{ transform: `translate3d(0, ${parallaxBg}px, 0) scale(1.02)` }}
       >
         <img
-          src={heroBg}
-          alt="Woman meditating on a terrace overlooking misty mountains and a river at sunrise"
+          src={heroRishikeshMan}
+          alt="Man seen from behind meditating on a cork yoga mat on a Rishikesh sandstone terrace overlooking the Ganga river and Himalayan foothills at sunrise"
           className="hero__bg-img"
         />
         <div className="hero__scrim" />
@@ -24,11 +38,23 @@ export default function Hero({ scrollY, onJoinClick, onAboutClick, onContactClic
 
       <div className="hero__stage">
         {/* Top Minimal Navigation */}
-        <header className="hero__nav site-container">
-          <VijnanaLogo size="md" />
+        <header className="hero__nav hero-shell">
+          <a href="#home" className="hero-brand" aria-label="YOGA Flow Home">
+            <img
+              src={yogaflowIcon}
+              alt=""
+              className="hero-brand__icon"
+              aria-hidden="true"
+            />
+            <img
+              src={yogaflowWordmarkWhite}
+              alt="YOGA Flow"
+              className="hero-brand__wordmark"
+            />
+          </a>
 
           <nav className="hero__links" aria-label="Primary Navigation">
-            <a href="#home" className="hero__link">
+            <a href="#home" className="hero__link" onClick={scrollToHome}>
               Home
             </a>
             <a
@@ -41,7 +67,7 @@ export default function Hero({ scrollY, onJoinClick, onAboutClick, onContactClic
                 }
               }}
             >
-              About
+              About Us
             </a>
             <a
               href="#/contact"
@@ -55,48 +81,49 @@ export default function Hero({ scrollY, onJoinClick, onAboutClick, onContactClic
             >
               Contact
             </a>
+            <a
+              href="#courses"
+              className="hero__link"
+              onClick={scrollToProducts}
+            >
+              Our Products
+            </a>
           </nav>
 
           <button
             type="button"
-            className="hero__join-btn"
+            className="hero__try-btn"
             onClick={onJoinClick}
           >
-            Join Now
+            Try for free
           </button>
         </header>
 
-        {/* Centered Editorial Title & CTA */}
-        <div
-          className="hero__center"
-          style={{ transform: `translate3d(0, ${parallaxText}px, 0)` }}
-        >
-          <span className="hero__eyebrow">Rishikesh · Est. 2025</span>
-          <h1 className="hero__title">
-            <img
-              src={yogaflowWordmark}
-              alt="YOGA Flow"
-              className="hero__title-img"
-            />
-          </h1>
-          <p className="hero__subtitle">Yoga for a Complete You</p>
-          <p className="hero__desc">
-            Authentic Rishikesh yoga at home, designed for desk-hour back and
-            neck relief. Practise in front of your camera with real-time AI
-            posture correction trained alongside certified Vags Club
-            instructors.
-          </p>
-          <button
-            type="button"
-            className="hero__cta-btn"
-            onClick={() => {
-              document
-                .getElementById('courses')
-                ?.scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            Try Our First Product
-          </button>
+        {/* Left-Aligned Hero Content */}
+        <div className="hero__body hero-shell">
+          <div className="hero__copy">
+            <h1 className="hero__headline">
+              Rishikesh Yoga
+              <br />
+              for a Complete You
+            </h1>
+            <p className="hero__subcopy">
+              Authentic yoga at home, designed for desk-hour back and neck
+              relief. Practise in front of your camera with real-time AI
+              posture correction trained alongside certified Vags Club
+              instructors.
+            </p>
+
+            <div className="hero__product-cta-row">
+              <button
+                type="button"
+                className="hero__product-btn"
+                onClick={scrollToProducts}
+              >
+                View Our First Product
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

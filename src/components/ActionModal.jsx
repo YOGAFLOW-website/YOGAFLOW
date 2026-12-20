@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 
 const MODAL_COPY = {
   join: {
-    title: 'Join YOGAFLOW',
+    title: 'Try YogaFlow for Free',
     subtitle:
       'Begin your journey toward mindful movement, breath awareness, and inner balance.',
-    cta: 'Request Enrollment',
+    cta: 'Start Free Trial',
   },
   youngYogis: {
     title: 'Abhyasa for Young Yogis',
