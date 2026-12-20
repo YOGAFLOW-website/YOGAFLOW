@@ -1,6 +1,6 @@
 import React from 'react';
 import yogaflowIcon from '../assets/yogaflow-icon.png';
-import yogaflowWordmark from '../assets/yogaflow-wordmark.png';
+import yogaflowWordmarkWhite from '../assets/yogaflow-wordmark-white.png';
 
 export function VijnanaLogo({ className = '', size = 'md' }) {
   return (
@@ -16,7 +16,7 @@ export function VijnanaLogo({ className = '', size = 'md' }) {
         aria-hidden="true"
       />
       <img
-        src={yogaflowWordmark}
+        src={yogaflowWordmarkWhite}
         alt="YOGA Flow"
         className="vijnana-logo__wordmark-img"
       />

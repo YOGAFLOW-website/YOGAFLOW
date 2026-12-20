@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { VijnanaLogo } from './Icons';
+import yogaflowWordmarkWhite from '../assets/yogaflow-wordmark-white.png';
 import Footer from './Footer';
 import trail1 from '../assets/trail/trail-1.jpg';
 import trail2 from '../assets/trail/trail-2.jpg';
@@ -23,7 +24,7 @@ const WHATSAPP_NUMBER = '919876543210';
 function buildWhatsAppUrl(message) {
   const text = encodeURIComponent(
     message ||
-      "Hi YogaFlow team! I'd love to connect about YogaFlow and Inayog."
+      "Hi YOGA Flow team! I'd love to connect about YOGA Flow and Inayog."
   );
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }
@@ -122,7 +123,7 @@ export default function ContactPage({
   }, []);
 
   const composedMessage = doubt.trim()
-    ? `Hi YogaFlow team!${name.trim() ? ` I'm ${name.trim()}.` : ''} Topic: ${topic}. My doubt: ${doubt.trim()}`
+    ? `Hi YOGA Flow team!${name.trim() ? ` I'm ${name.trim()}.` : ''} Topic: ${topic}. My doubt: ${doubt.trim()}`
     : undefined;
 
   const handleSubmitDoubt = (e) => {
@@ -242,7 +243,17 @@ export default function ContactPage({
               </div>
 
               <h1 className="contact_heading">
-                <a href={`mailto:${CONTACT_EMAIL}`}>YogaFlow</a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  aria-label="YOGA Flow"
+                  className="contact_heading_link"
+                >
+                  <img
+                    src={yogaflowWordmarkWhite}
+                    alt="YOGA Flow"
+                    className="contact_brand_wordmark"
+                  />
+                </a>
               </h1>
 
               {/* Social networks */}
@@ -293,7 +304,13 @@ export default function ContactPage({
           <div className="site-container doubts_box">
             <span className="contact_eyebrow">Doubts Section</span>
             <h2 id="doubts-title" className="doubts_title">
-              Ask the YogaFlow Team Directly
+              Ask the{' '}
+              <img
+                src={yogaflowWordmarkWhite}
+                alt="YOGA Flow"
+                className="doubts_brand_wordmark"
+              />{' '}
+              Team Directly
             </h2>
             <p className="doubts_subtitle">
               Have a question about Inayog (launching January 2027), AI posture

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 const MODAL_COPY = {
   join: {
-    title: 'Try YogaFlow for Free',
+    title: 'Try YOGA Flow for Free',
     subtitle:
       'Begin your journey toward mindful movement, breath awareness, and inner balance.',
     cta: 'Start Free Trial',
@@ -16,7 +16,7 @@ const MODAL_COPY = {
   online: {
     title: 'Online Courses Interest',
     subtitle:
-      'We are initially targeting offline courses, and if interest is high we will bring YOGAFLOW online soon.',
+      'We are initially targeting offline courses, and if interest is high we will bring YOGA Flow online soon.',
     cta: 'Count Me In',
   },
   notify: {

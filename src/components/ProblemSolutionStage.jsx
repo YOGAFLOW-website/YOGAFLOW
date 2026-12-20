@@ -40,9 +40,9 @@ const DIALOGUE_STEPS = [
   {
     speaker: 'solution',
     step: '05',
-    tag: 'Solution 1 of 4 · Introducing YogaFlow',
+    tag: 'Solution 1 of 4 · Introducing YOGA Flow',
     quote:
-      '“Oh, dealing with back & neck posture issues? Try YogaFlow! We bring authentic Rishikesh yoga straight to your home—aimed first at desk-hour pain.”',
+      '“Oh, dealing with back & neck posture issues? Try YOGA Flow! We bring authentic Rishikesh yoga straight to your home—aimed first at desk-hour pain.”',
   },
   {
     speaker: 'solution',
@@ -56,7 +56,7 @@ const DIALOGUE_STEPS = [
     step: '07',
     tag: 'Solution 3 of 4 · 10 Lakh+ Images With Vags Club',
     quote:
-      '“With certified Vags Club instructors, we built a dataset of over 10 lakh (1 million+) images so YogaFlow guides you like a teacher in the room.”',
+      '“With certified Vags Club instructors, we built a dataset of over 10 lakh (1 million+) images so YOGA Flow guides you like a teacher in the room.”',
   },
   {
     speaker: 'solution',
@@ -81,7 +81,7 @@ function GuideCharacter() {
   return (
     <img
       src={charRightImg}
-      alt="YogaFlow guide introducing YogaFlow and AI posture correction"
+      alt="YOGA Flow guide introducing YOGA Flow and AI posture correction"
       className="stage-char-img"
     />
   );
@@ -187,7 +187,7 @@ export default function ProblemSolutionStage() {
           </h2>
           <p className="convo-stage__sub">
             {isSolution
-              ? 'YogaFlow’s guide steps in to answer every posture challenge:'
+              ? 'YOGA Flow’s guide steps in to answer every posture challenge:'
               : 'Scroll as he shares every challenge from his daily practice:'}
           </p>
         </div>

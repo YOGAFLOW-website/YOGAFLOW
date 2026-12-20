@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import Hero from './components/Hero';
 import Courses from './components/Courses';
+import ProductsSection from './components/ProductsSection';
 import Footer from './components/Footer';
+import WaveDivider from './components/WaveDivider';
 import ActionModal from './components/ActionModal';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
@@ -110,6 +112,19 @@ export default function App() {
               onLearnMore={() => setActiveModal('youngYogis')}
               onInterested={() => setActiveModal('online')}
               onNotifyMe={() => setActiveModal('notify')}
+            />
+            <WaveDivider
+              backFill="rgba(247, 244, 236, 0.24)"
+              fill="#D0DBD2"
+              variant="gentle"
+            />
+            <ProductsSection
+              onEarlyAccessClick={() => setActiveModal('online')}
+            />
+            <WaveDivider
+              backFill="rgba(247, 244, 236, 0.52)"
+              fill="#F7F4EC"
+              variant="sweep"
             />
           </main>
           <Footer

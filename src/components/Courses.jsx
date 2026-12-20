@@ -3,6 +3,7 @@ import poseWarrior2 from '../assets/poses/pose-warrior2.png';
 import poseCobra from '../assets/poses/pose-cobra.png';
 import poseTree from '../assets/poses/pose-tree.png';
 import poseLotus from '../assets/poses/pose-lotus.png';
+import yogaflowWordmarkWhite from '../assets/yogaflow-wordmark-white.png';
 
 const POSE_IMAGES = {
   warrior2: poseWarrior2,
@@ -30,7 +31,7 @@ const FLASHCARDS = [
     poseName: 'Warrior II',
     title: 'Authentic Rishikesh Yoga',
     description:
-      'Born in Rishikesh in August 2025, YogaFlow brings authentic Indian yoga straight into your home—aimed first at relieving back and neck pain caused by 7–8 hour desk days.',
+      'Born in Rishikesh in August 2025, YOGA Flow brings authentic Indian yoga straight into your home—aimed first at relieving back and neck pain caused by 7–8 hour desk days.',
     highlight: 'Authentic teachers, zero travel',
   },
   {
@@ -83,7 +84,13 @@ export default function Courses({
       <div className="courses__content site-container">
         <div className="courses__top-area courses__top-area--full">
           <div className="flashcards-header-row">
-            <h2 className="courses__heading">YOGAFLOW</h2>
+            <h2 className="courses__heading">
+              <img
+                src={yogaflowWordmarkWhite}
+                alt="YOGA Flow"
+                className="courses__brand-wordmark"
+              />
+            </h2>
             <p className="flashcards-subtitle">
               <span className="flashcards-hint-desktop">
                 Hover or click any posture card to flip &amp; read
@@ -210,7 +217,10 @@ export default function Courses({
           <div className="courses__wide-inner">
             <div className="courses__wide-col">
               <div className="courses__wide-copy">
-                <h3 className="courses__wide-title">Inayog · Launching Jan 2027</h3>
+                <h3 className="courses__wide-title">
+                  <mark className="inayog-highlight">Inayog</mark> · Launching
+                  Jan 2027
+                </h3>
                 <p className="courses__wide-desc">
                   Our first 8-week AI-guided course for back and neck pain, trained on
                   10 lakh+ images with Vags Club instructors.

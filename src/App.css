@@ -3480,18 +3480,24 @@
   background-color: var(--wl-bg);
 }
 
-/* ---------- Updated Horizontal YOGA Flow Logo (Exact Image Artwork) ---------- */
+/* ---------- Unified Horizontal YOGA Flow Logo (Matches Home Top Bar Everywhere) ---------- */
 .vijnana-logo {
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  gap: clamp(8px, 0.7vw, 12px);
+  gap: clamp(8px, 0.75vw, 12px);
   line-height: 1;
   text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.vijnana-logo:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
 }
 
 .vijnana-logo__icon {
-  height: clamp(32px, 2.8vw, 44px);
+  height: clamp(28px, 2.3vw, 36px);
   width: auto;
   display: block;
   flex-shrink: 0;
@@ -3499,14 +3505,28 @@
 }
 
 .vijnana-logo__wordmark-img {
-  height: clamp(24px, 2.05vw, 34px);
+  height: clamp(16px, 1.3vw, 21px);
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.25));
+}
+
+/* On light cream footer surface, keep the exact same clean flat wordmark shape in dark ink */
+.doodle-footer__brand .vijnana-logo__wordmark-img {
+  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%)
+    hue-rotate(356deg) brightness(95%) contrast(92%);
+}
+
+/* Same clean wordmark silhouette on light Courses section heading */
+.courses__brand-wordmark {
+  height: clamp(28px, 2.8vw, 42px);
   width: auto;
   display: block;
   object-fit: contain;
-}
-
-.hero.hero--wellness .vijnana-logo__wordmark-img {
-  filter: drop-shadow(0 1px 10px rgba(255, 255, 255, 0.25));
+  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%)
+    hue-rotate(356deg) brightness(95%) contrast(92%);
 }
 
 /* =====================================================
@@ -3769,5 +3789,1099 @@
 
   .hero__subcopy-br {
     display: none;
+  }
+}
+
+/* ---------- Contact Center & Doubts Section YOGA Flow Wordmark ---------- */
+.contact_heading_link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact_brand_wordmark {
+  height: clamp(54px, 8vw, 108px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%)
+    hue-rotate(356deg) brightness(95%) contrast(92%);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact_heading_link:hover .contact_brand_wordmark {
+  opacity: 0.78;
+  transform: translateY(-2px);
+}
+
+.doubts_title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28em;
+}
+
+.doubts_brand_wordmark {
+  height: 0.86em;
+  width: auto;
+  display: inline-block;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%)
+    hue-rotate(356deg) brightness(95%) contrast(92%);
+  transform: translateY(0.03em);
+}
+
+/* Center footer links now that top-left logo is removed */
+.doodle-footer__top {
+  justify-content: center;
+}
+
+/* =====================================================
+   ABOUT PAGE: FOUNDERS & VAGS CLUB 3D FLIPPABLE CARDS
+   ===================================================== */
+.about-team-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 52px);
+}
+
+.about-team-header {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.about-team-intro {
+  margin-inline: auto;
+}
+
+.about-team-hint {
+  margin-top: 14px;
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sage-heading);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(92, 124, 116, 0.24);
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+.team-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+  align-items: stretch;
+  padding-top: 10px;
+}
+
+.team-flip-card {
+  height: clamp(430px, 38vw, 490px);
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.team-flip-card--featured {
+  transform: translateY(-10px);
+}
+
+.team-flip-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-flip-card.is-flipped .team-flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+.team-flip-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1.5px solid rgba(19, 43, 43, 0.1);
+  box-shadow: 0 20px 44px rgba(19, 43, 43, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.team-flip-card--featured .team-flip-card__face {
+  border-color: rgba(19, 43, 43, 0.28);
+  box-shadow: 0 26px 56px rgba(19, 43, 43, 0.16);
+}
+
+.team-flip-card__front {
+  transform: rotateY(0deg);
+}
+
+.team-flip-card__back {
+  transform: rotateY(180deg);
+  padding: clamp(22px, 2.2vw, 30px);
+  background: linear-gradient(180deg, #ffffff 0%, #f7f4ec 100%);
+  justify-content: space-between;
+}
+
+.team-flip-card--partner .team-flip-card__back {
+  background: linear-gradient(160deg, #173535 0%, #0f2424 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4f5e4;
+}
+
+.team-flip-card__media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #eceae2;
+}
+
+.team-flip-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.team-flip-card__media--logo {
+  background: #0d0d0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.team-flip-card__media--logo img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.team-flip-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: rgba(19, 43, 43, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.team-flip-card--featured .team-flip-card__badge {
+  background: #005b5a;
+}
+
+.team-flip-card__badge--back {
+  position: static;
+  display: inline-block;
+  color: #132b2b;
+  background: rgba(92, 124, 116, 0.14);
+  backdrop-filter: none;
+}
+
+.team-flip-card--partner .team-flip-card__badge--back {
+  color: #f0d78c;
+  background: rgba(240, 215, 140, 0.14);
+}
+
+.team-flip-card__meta {
+  padding: 18px 20px 20px;
+  text-align: center;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.team-flip-card__name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+  font-weight: 700;
+  color: #132b2b;
+  line-height: 1.2;
+}
+
+.team-flip-card__name--back {
+  font-size: clamp(1.25rem, 1.55vw, 1.55rem);
+}
+
+.team-flip-card--partner .team-flip-card__name--back {
+  color: #f4f5e4;
+}
+
+.team-flip-card__role {
+  margin-top: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sage-heading);
+}
+
+.team-flip-card--partner .team-flip-card__role--back {
+  color: #c8dcd5;
+}
+
+.team-flip-card__cue {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--sage-body);
+  opacity: 0.8;
+}
+
+.team-flip-card__back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.team-flip-card__flip-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #132b2b;
+  color: #ffffff;
+}
+
+.team-flip-card--partner .team-flip-card__flip-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f4f5e4;
+}
+
+.team-flip-card__back-body {
+  margin-block: auto;
+  padding-top: 12px;
+  text-align: left;
+}
+
+.team-flip-card__desc {
+  margin-top: 14px;
+  font-size: clamp(0.9rem, 0.95vw, 0.98rem);
+  line-height: 1.62;
+  color: #465753;
+}
+
+.team-flip-card--partner .team-flip-card__desc {
+  color: rgba(244, 245, 228, 0.88);
+}
+
+.team-flip-card__list {
+  list-style: none;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.team-flip-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(244, 245, 228, 0.92);
+}
+
+.team-flip-card__check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(240, 215, 140, 0.2);
+  color: #f0d78c;
+  margin-top: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .team-flip-card__flip-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .team-flip-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+    padding-top: 0;
+  }
+
+  .team-flip-card {
+    height: 450px;
+  }
+
+  .team-flip-card--featured {
+    transform: none;
+    order: -1;
+  }
+}
+
+/* =====================================================
+   HOME PAGE: OUR PRODUCTS / INAYOG LIVE DEMO SECTION
+   ===================================================== */
+.products-section {
+  position: relative;
+  background: linear-gradient(180deg, #efe7db 0%, var(--wl-bg) 100%);
+  padding-block: clamp(64px, 8vh, 108px);
+  border-top: 1px solid rgba(37, 34, 30, 0.08);
+  scroll-margin-top: 24px;
+}
+
+.products-section__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 72px);
+}
+
+.products-section__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.products-section__eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wl-accent-dark);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(138, 111, 82, 0.1);
+  border: 1px solid rgba(138, 111, 82, 0.2);
+}
+
+.products-section__title {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(42px, 4.8vw, 74px);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  color: var(--wl-ink);
+}
+
+.products-section__meta {
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 0.95vw, 0.98rem);
+  font-weight: 600;
+  color: var(--wl-sage);
+  letter-spacing: 0.02em;
+}
+
+.products-section__desc {
+  margin-top: 18px;
+  font-family: var(--font-body);
+  font-size: clamp(0.96rem, 1.05vw, 1.08rem);
+  line-height: 1.68;
+  color: var(--wl-ink-soft);
+  max-width: 520px;
+}
+
+.products-section__list {
+  list-style: none;
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.products-section__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.94rem;
+  line-height: 1.48;
+  color: var(--wl-ink);
+  font-weight: 500;
+}
+
+.products-section__check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(93, 112, 99, 0.14);
+  color: var(--wl-sage);
+  margin-top: 2px;
+}
+
+.products-section__actions {
+  margin-top: 28px;
+}
+
+.products-section__btn {
+  background: var(--wl-ink);
+  color: var(--wl-bg);
+  border: 1px solid var(--wl-ink);
+  border-radius: 9999px;
+  padding: 13px 32px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(37, 34, 30, 0.14);
+  transition: transform 0.22s ease, background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.products-section__btn:hover {
+  background: var(--wl-accent-dark);
+  border-color: var(--wl-accent-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.products-section__media {
+  width: 100%;
+}
+
+.products-section__video-frame {
+  position: relative;
+  width: 100%;
+  border-radius: clamp(18px, 2vw, 26px);
+  overflow: hidden;
+  background: #141210;
+  border: 1px solid rgba(37, 34, 30, 0.14);
+  box-shadow: 0 28px 64px rgba(37, 34, 30, 0.16);
+  aspect-ratio: 16 / 9;
+}
+
+.products-section__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.products-section__video-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.72);
+  border: 1px solid rgba(250, 247, 242, 0.24);
+  color: #faf7f2;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.products-section__live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+  animation: inayogPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes inayogPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+@media (max-width: 960px) {
+  .products-section__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .products-section__copy {
+    align-items: flex-start;
+  }
+}
+
+/* =====================================================
+   SECTION SEPARATION, INAYOG HIGHLIGHT & COMPACT FOOTER
+   ===================================================== */
+.courses.courses--wellness {
+  background: linear-gradient(180deg, #e7ede5 0%, #eff3ec 100%);
+  border-bottom: 1px solid rgba(37, 34, 30, 0.12);
+}
+
+.products-section {
+  background: #faf6ef;
+  border-top: 1px solid rgba(37, 34, 30, 0.1);
+}
+
+.inayog-highlight {
+  display: inline;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: #005b5a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 91, 90, 0.42);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Shorter, more compact footer height-wise */
+.doodle-footer {
+  padding-top: 16px;
+}
+
+.doodle-footer__art-wrap {
+  width: 100%;
+  max-width: none;
+  margin: 4px auto 0;
+  padding-inline: clamp(10px, 1.8vw, 28px);
+}
+
+.doodle-wordmark-svg {
+  max-height: none;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.doodle-footer__bottom {
+  padding-block: 10px;
+}
+
+/* =====================================================
+   WARM OCHRE & SEA MOSS PALETTE (HOMEPAGE)
+   Honey Ochre #D89855 | Sea Moss #5A7863
+   Warm Alabaster #F7F4EC | Sage Mist #D0DBD2
+   Dark Cypress #1F2D24
+   ===================================================== */
+:root {
+  --pal-ochre: #d89855;
+  --pal-moss: #5a7863;
+  --pal-alabaster: #f7f4ec;
+  --pal-sage-mist: #d0dbd2;
+  --pal-cypress: #1f2d24;
+}
+
+.page-wrapper {
+  background-color: var(--pal-alabaster);
+}
+
+.blank-section {
+  background-color: var(--pal-alabaster);
+}
+
+/* 2nd Slide: 4 Yoga Pose Cards Section -> Sea Moss (darker) */
+.courses.courses--wellness {
+  background: var(--pal-moss);
+  border-top: 1px solid rgba(31, 45, 36, 0.14);
+  border-bottom: 1px solid rgba(31, 45, 36, 0.16);
+}
+
+.courses__glow--left {
+  background: radial-gradient(circle, rgba(208, 219, 210, 0.16) 0%, rgba(208, 219, 210, 0) 70%);
+}
+
+.courses__glow--right {
+  background: radial-gradient(circle, rgba(216, 152, 85, 0.18) 0%, rgba(216, 152, 85, 0) 70%);
+}
+
+.courses__arch {
+  border-color: rgba(247, 244, 236, 0.14);
+}
+
+.courses.courses--wellness .courses__brand-wordmark {
+  filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(380%)
+    hue-rotate(356deg) brightness(102%) contrast(96%);
+}
+
+.courses.courses--wellness .flashcards-subtitle {
+  color: var(--pal-alabaster);
+  background: rgba(31, 45, 36, 0.28);
+  border-color: rgba(247, 244, 236, 0.24);
+}
+
+.courses.courses--wellness .course-flip-card--static .course-flip-card__face {
+  background-color: var(--pal-alabaster);
+  border-color: rgba(31, 45, 36, 0.1);
+}
+
+.courses.courses--wellness .course-flip-card--static .course-card__inner--back {
+  background-color: #fbf9f4;
+}
+
+.courses.courses--wellness .course-flip-card__pose-tag,
+.courses.courses--wellness .course-flip-card__badge {
+  color: var(--pal-cypress);
+  background: rgba(216, 152, 85, 0.18);
+  border-color: rgba(216, 152, 85, 0.34);
+}
+
+.courses.courses--wellness .course-card__title,
+.courses.courses--wellness .courses__wide-title {
+  color: var(--pal-cypress);
+}
+
+.courses.courses--wellness .course-card__desc,
+.courses.courses--wellness .courses__wide-desc {
+  color: rgba(31, 45, 36, 0.78);
+}
+
+.courses.courses--wellness .plum-pill-btn {
+  background-color: var(--pal-cypress);
+  color: var(--pal-alabaster);
+}
+
+.courses.courses--wellness .plum-pill-btn:hover {
+  background-color: var(--pal-moss);
+  color: #ffffff;
+}
+
+.courses.courses--wellness .courses__wide-card {
+  background-color: var(--pal-alabaster);
+  border-color: rgba(31, 45, 36, 0.12);
+}
+
+.inayog-highlight {
+  color: var(--pal-moss);
+  text-decoration-color: var(--pal-ochre);
+}
+
+/* 3rd Slide: Our Products / Inayog Video Demo -> Sage Mist (lighter step down) */
+.products-section {
+  background: var(--pal-sage-mist);
+  border-top: none;
+}
+
+.products-section__eyebrow {
+  color: var(--pal-cypress);
+  background: rgba(247, 244, 236, 0.68);
+  border-color: rgba(31, 45, 36, 0.16);
+}
+
+.products-section__title {
+  color: var(--pal-cypress);
+}
+
+.products-section__meta {
+  color: var(--pal-moss);
+}
+
+.products-section__desc {
+  color: rgba(31, 45, 36, 0.78);
+}
+
+.products-section__list li {
+  color: var(--pal-cypress);
+}
+
+.products-section__check {
+  background: rgba(90, 120, 99, 0.16);
+  color: var(--pal-moss);
+}
+
+.products-section__btn {
+  background: var(--pal-cypress);
+  border-color: var(--pal-cypress);
+  color: var(--pal-alabaster);
+}
+
+.products-section__btn:hover {
+  background: var(--pal-moss);
+  border-color: var(--pal-moss);
+  color: #ffffff;
+}
+
+/* Doodle Footer -> Warm Alabaster + Full-Width Dark Cypress Bottom Strip */
+.doodle-footer {
+  background-color: var(--pal-alabaster);
+  color: var(--pal-cypress);
+  border-top: 1px solid rgba(31, 45, 36, 0.12);
+}
+
+.doodle-footer__nav button {
+  color: var(--pal-cypress);
+  opacity: 0.84;
+}
+
+.doodle-footer__nav button:hover {
+  color: var(--pal-moss);
+  opacity: 1;
+}
+
+.doodle-footer__bar {
+  width: 100%;
+  background-color: var(--pal-cypress);
+  color: rgba(247, 244, 236, 0.82);
+  margin-top: 6px;
+}
+
+.doodle-footer__bar .doodle-footer__bottom {
+  border-top: none;
+  color: rgba(247, 244, 236, 0.82);
+  padding-block: 14px;
+}
+
+.doodle-footer__bar .doodle-footer__links {
+  color: var(--pal-alabaster);
+}
+
+.doodle-footer__bar .doodle-footer__links a:hover {
+  color: var(--pal-ochre);
+}
+
+/* =====================================================
+   OVERLAPPING LAYERED ORGANIC WAVES BETWEEN SECTIONS
+   ===================================================== */
+.hero.hero--editorial::after {
+  display: none;
+}
+
+.hero__wave-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(56px, 6.8vw, 98px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero__wave-edge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wave-divider {
+  position: relative;
+  width: 100%;
+  margin-block: -1px;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.wave-divider__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Clean solid palette fills paired with overlapping waves */
+.courses.courses--wellness {
+  border-top: none;
+  border-bottom: none;
+  padding-top: clamp(44px, 5.5vh, 72px);
+  padding-bottom: clamp(40px, 5vh, 68px);
+  background: var(--pal-moss);
+}
+
+.products-section {
+  border-top: none;
+  border-bottom: none;
+  padding-top: clamp(40px, 5vh, 68px);
+  padding-bottom: clamp(44px, 5.5vh, 74px);
+  background: var(--pal-sage-mist);
+}
+
+.doodle-footer {
+  border-top: none;
+  background-color: var(--pal-alabaster);
+  padding-top: 12px;
+}
+
+/* =====================================================
+   MINIMAL TINT & LINEN TEXTURE (SLIDES 2 & 3) + RESPONSIVE POLISH
+   ===================================================== */
+.courses.courses--wellness,
+.products-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft ambient tint washes */
+.courses.courses--wellness {
+  background:
+    radial-gradient(ellipse 68% 54% at 14% 18%, rgba(208, 219, 210, 0.22) 0%, rgba(208, 219, 210, 0) 70%),
+    radial-gradient(ellipse 62% 50% at 88% 82%, rgba(216, 152, 85, 0.16) 0%, rgba(216, 152, 85, 0) 72%),
+    var(--pal-moss);
+}
+
+.products-section {
+  background:
+    radial-gradient(ellipse 62% 58% at 86% 20%, rgba(247, 244, 236, 0.52) 0%, rgba(247, 244, 236, 0) 70%),
+    radial-gradient(ellipse 56% 52% at 12% 84%, rgba(216, 152, 85, 0.14) 0%, rgba(216, 152, 85, 0) 72%),
+    var(--pal-sage-mist);
+}
+
+/* Minimal fine plaster/linen grain overlay */
+.courses.courses--wellness::before,
+.products-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.courses.courses--wellness .courses__content,
+.products-section .products-section__inner {
+  position: relative;
+  z-index: 3;
+}
+
+/* Prevent subpixel seam lines on waves across all DPRs */
+.wave-divider {
+  margin-block: -2px;
+  transform: translateZ(0);
+}
+
+.hero__wave-edge {
+  height: clamp(32px, 6.2vw, 94px);
+}
+
+/* Cross-device responsive layout polish */
+@media (max-width: 1120px) {
+  .courses.courses--wellness {
+    padding-block: clamp(40px, 5vh, 64px);
+  }
+
+  .products-section {
+    padding-block: clamp(40px, 5vh, 64px);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero.hero--editorial .hero__nav {
+    grid-template-columns: auto 1fr;
+    row-gap: 12px;
+  }
+
+  .hero.hero--editorial .hero__try-btn {
+    justify-self: end;
+  }
+
+  .hero.hero--editorial .hero__links {
+    grid-column: 1 / -1;
+    justify-self: center;
+    gap: 18px 26px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid rgba(250, 247, 242, 0.16);
+    width: 100%;
+    justify-content: center;
+  }
+
+  .products-section__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .products-section__copy {
+    align-items: flex-start;
+  }
+
+  .products-section__desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .wave-divider {
+    height: clamp(30px, 7.5vw, 48px) !important;
+  }
+
+  .hero.hero--editorial .hero__headline {
+    font-size: clamp(2.1rem, 9.5vw, 2.9rem);
+  }
+
+  .hero.hero--editorial .hero__subcopy {
+    font-size: 0.94rem;
+  }
+
+  .hero.hero--editorial .hero__product-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .hero-brand__icon {
+    height: 28px;
+  }
+
+  .hero-brand__wordmark {
+    height: 16px;
+  }
+
+  .products-section__title {
+    font-size: clamp(2.3rem, 11vw, 3rem);
+  }
+
+  .products-section__btn {
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+  }
+
+  .doodle-footer__top {
+    gap: 12px 18px;
+  }
+
+  .doodle-footer__nav {
+    justify-content: center;
+    gap: 8px 18px;
+  }
+
+  .doodle-footer__bar .doodle-footer__bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .doodle-footer__links {
+    justify-content: center;
+    gap: 10px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-shell {
+    width: 92%;
+  }
+
+  .hero.hero--editorial .hero__links {
+    gap: 12px 16px;
+  }
+
+  .hero.hero--editorial .hero__link {
+    font-size: 13px;
+  }
+
+  .hero.hero--editorial .hero__try-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* =====================================================
+   OVERLAPPING TRANSPARENT WAVES (ZERO SEAM LINES)
+   ===================================================== */
+.wave-divider {
+  position: relative;
+  width: 100%;
+  height: var(--wave-h, clamp(52px, 6.2vw, 92px));
+  margin-top: calc(var(--wave-h, clamp(52px, 6.2vw, 92px)) * -1);
+  margin-bottom: -2px;
+  background: transparent;
+  overflow: visible;
+  z-index: 4;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+.wave-divider__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Keep content safely above the overlapping wave crests */
+.courses.courses--wellness {
+  padding-bottom: clamp(86px, 10vw, 148px);
+}
+
+.products-section {
+  padding-bottom: clamp(86px, 10vw, 148px);
+}
+
+/* Anchor soft radial tints in the middle of each section so wave edges match seamlessly */
+.courses.courses--wellness {
+  background:
+    radial-gradient(ellipse 58% 48% at 22% 48%, rgba(208, 219, 210, 0.2) 0%, rgba(208, 219, 210, 0) 70%),
+    radial-gradient(ellipse 52% 44% at 80% 52%, rgba(216, 152, 85, 0.14) 0%, rgba(216, 152, 85, 0) 72%),
+    var(--pal-moss);
+}
+
+.products-section {
+  background:
+    radial-gradient(ellipse 56% 48% at 78% 48%, rgba(247, 244, 236, 0.48) 0%, rgba(247, 244, 236, 0) 70%),
+    radial-gradient(ellipse 50% 42% at 22% 52%, rgba(216, 152, 85, 0.12) 0%, rgba(216, 152, 85, 0) 72%),
+    var(--pal-sage-mist);
+}
+
+/* Keep linen texture seamlessly behind the overlapping wave without cutting off at top */
+.courses.courses--wellness::before,
+.products-section::before {
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .wave-divider {
+    --wave-h: clamp(32px, 7.5vw, 50px);
+    height: var(--wave-h) !important;
+    margin-top: calc(var(--wave-h) * -1);
+  }
+
+  .courses.courses--wellness,
+  .products-section {
+    padding-bottom: clamp(64px, 12vw, 88px);
+  }
+}
+
+/* Keep hero waves strictly below the initial 100svh fold (visible on scroll) */
+.hero.hero--editorial {
+  --hero-wave-h: clamp(44px, 6.2vw, 94px);
+  min-height: calc(100vh + var(--hero-wave-h));
+  min-height: calc(100svh + var(--hero-wave-h));
+  padding-bottom: var(--hero-wave-h);
+}
+
+.hero.hero--editorial .hero__stage {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.hero__wave-edge {
+  height: var(--hero-wave-h);
+}
+
+@media (max-width: 640px) {
+  .hero.hero--editorial {
+    --hero-wave-h: clamp(32px, 7.5vw, 50px);
   }
 }

@@ -2,15 +2,14 @@ import React, { useId, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { VijnanaLogo } from './Icons';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-const INK = '#25221e';
-const PAPER = '#faf7f2';
-const ACCENT = '#8a6f52';
+const INK = '#1f2d24';
+const PAPER = '#f7f4ec';
+const ACCENT = '#5a7863';
 const BASE = 240;
 const GROUND = 246;
 
@@ -87,7 +86,7 @@ function DoodleWordmark() {
   return (
     <svg
       data-doodle
-      viewBox="0 0 1560 300"
+      viewBox="0 0 1560 274"
       className="doodle-wordmark-svg"
       role="img"
       aria-labelledby={`doodle-title-${uid}`}
@@ -346,10 +345,6 @@ export default function Footer({
   return (
     <footer ref={root} className="doodle-footer">
       <div className="site-container doodle-footer__top">
-        <div className="doodle-footer__brand">
-          <VijnanaLogo size="md" />
-        </div>
-
         <nav className="doodle-footer__nav" aria-label="Footer">
           <button
             type="button"
@@ -386,17 +381,19 @@ export default function Footer({
         <DoodleWordmark />
       </div>
 
-      <div className="site-container doodle-footer__bottom">
-        <p>© {CURRENT_YEAR} Yoga Flow Private Limited. Partnered with Vags Club.</p>
-        <div className="doodle-footer__links">
-          <a
-            href="https://www.instagram.com/yogaflow_co/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram (@Yogaflow_co)
-          </a>
-          <a href="mailto:gaurparth32@gmail.com">gaurparth32@gmail.com</a>
+      <div className="doodle-footer__bar">
+        <div className="site-container doodle-footer__bottom">
+          <p>© {CURRENT_YEAR} Yoga Flow Private Limited. Partnered with Vags Club.</p>
+          <div className="doodle-footer__links">
+            <a
+              href="https://www.instagram.com/yogaflow_co/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram (@Yogaflow_co)
+            </a>
+            <a href="mailto:gaurparth32@gmail.com">gaurparth32@gmail.com</a>
+          </div>
         </div>
       </div>
     </footer>

@@ -9,7 +9,10 @@ import ch1Img from '../assets/trail/trail-2.jpg';
 import ch2Img from '../assets/trail/trail-3.jpg';
 import ch3Img from '../assets/trail/trail-4.jpg';
 import ch4Img from '../assets/trail/trail-5.jpg';
-import ch5Img from '../assets/trail/trail-6-inayog.png';
+import ch5Img from '../assets/trail/inayog-warrior2-demo.jpg';
+import parthImg from '../assets/team/parth-gaur.jpg';
+import adityaImg from '../assets/team/aditya-singh.jpg';
+import vagsLogoImg from '../assets/team/vags-club-logo.jpg';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -125,25 +128,48 @@ const ABOUT_MILESTONES = [
   },
 ];
 
-const FOUNDERS = [
+const TEAM_CARDS = [
   {
-    initials: 'PG',
-    name: 'Parth Gaur',
-    role: 'Founder · Yoga Flow',
-    bio: 'Grew up in Rishikesh and started Yoga Flow in August 2025 to bring authentic, guided yoga for back and neck pain into every home.',
-  },
-  {
-    initials: 'AS',
+    id: 'aditya-singh',
     name: 'Aditya Singh',
     role: 'Co-Founder & Creative Director',
-    bio: 'Put his own startup on pause after a chance conversation to help shape Yoga Flow’s brand, product experience, and community.',
+    image: adityaImg,
+    alt: 'Aditya Singh, Co-Founder and Creative Director at YOGA Flow',
+    description:
+      'Put his own startup on pause after a chance conversation to help shape YOGA Flow’s brand, product experience, and community.',
+    badge: 'Co-Founder',
+    featured: false,
+    isLogo: false,
   },
-];
-
-const VAGS_PILLARS = [
-  'Certified yoga instructors guiding every pose',
-  '10 lakh+ (1M+) image dataset for in-house AI training',
-  'Grounded in real Ghaziabad society & studio practice',
+  {
+    id: 'parth-gaur',
+    name: 'Parth Gaur',
+    role: 'Founder · YOGA Flow',
+    image: parthImg,
+    alt: 'Parth Gaur, Founder of YOGA Flow',
+    description:
+      'Grew up in Rishikesh and started YOGA Flow in August 2025 to bring authentic, guided yoga for back and neck pain into every home.',
+    badge: 'Founder',
+    featured: true,
+    isLogo: false,
+  },
+  {
+    id: 'vags-club',
+    name: 'Vags Club',
+    role: 'Founding Yoga Partner',
+    image: vagsLogoImg,
+    alt: 'Vags Club logo, Founding Yoga Partner of YOGA Flow',
+    description:
+      'Vags Club provides certified yoga instructors and partnered with YOGA Flow to record and curate a dataset of over 10 lakh (1 million+) images—training our in-house AI yoga model to recognize good and poor posture with studio-level accuracy.',
+    highlights: [
+      'Certified yoga instructors guiding every pose',
+      '10 lakh+ (1M+) image dataset for in-house AI training',
+      'Grounded in real Ghaziabad society & studio practice',
+    ],
+    badge: 'Official Partner',
+    featured: false,
+    isLogo: true,
+  },
 ];
 
 export default function AboutPage({
@@ -157,6 +183,7 @@ export default function AboutPage({
   const contentRef = useRef(null);
   const activePathRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
+  const [flippedCardId, setFlippedCardId] = useState(null);
 
   useGSAP(
     () => {
@@ -388,7 +415,7 @@ export default function AboutPage({
         <section
           ref={wrapRef}
           className="about_story_wrap"
-          aria-label="YogaFlow 5-Slide Journey"
+          aria-label="YOGA Flow 5-Slide Journey"
         >
           <div className="story_hud" aria-live="polite">
             {ABOUT_MILESTONES.map((s, idx) => (
@@ -528,7 +555,7 @@ export default function AboutPage({
                               className="story_launch_btn"
                               onClick={() => onNavigateHomeSection('courses')}
                             >
-                              Explore YogaFlow Flashcards →
+                              Explore YOGA Flow Flashcards →
                             </button>
                           )}
                         </div>
@@ -541,66 +568,152 @@ export default function AboutPage({
           </div>
         </section>
 
-        {/* Dedicated About Us Pillars: Founders & Vags Club */}
+        {/* Dedicated About Us Section: Founders & Vags Club Flippable Cards */}
         <section
           className="about-dedicated-footer"
           aria-label="Founders and Vags Club"
         >
-          <div className="site-container about-pillars">
-            <div className="pillar-block">
+          <div className="site-container about-team-section">
+            <div className="about-team-header">
               <span className="contact_eyebrow">
-                The People Behind YogaFlow
+                The People &amp; Partner Behind YOGA Flow
               </span>
-              <h2 className="pillar-block__title">About the Founders</h2>
-              <p className="pillar-block__intro">
-                Yoga Flow was started by builders and everyday practitioners
-                united by a single aim: bringing authentic Rishikesh yoga and
-                real-time posture guidance into every home.
+              <h2 className="pillar-block__title">
+                Founders &amp; Vags Club
+              </h2>
+              <p className="pillar-block__intro about-team-intro">
+                United by a single aim: bringing authentic Rishikesh yoga,
+                certified instructors, and real-time posture guidance into every
+                home.
               </p>
-
-              <div className="founders-grid">
-                {FOUNDERS.map((founder) => (
-                  <article key={founder.name} className="founder-card">
-                    <div className="founder-card__avatar" aria-hidden="true">
-                      {founder.initials}
-                    </div>
-                    <div>
-                      <h3 className="founder-card__name">{founder.name}</h3>
-                      <p className="founder-card__role">{founder.role}</p>
-                      <p className="founder-card__bio">{founder.bio}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <p className="about-team-hint">
+                <span className="flashcards-hint-desktop">
+                  Hover or click any card to flip &amp; read
+                </span>
+                <span className="flashcards-hint-touch">
+                  Tap any card to flip &amp; read
+                </span>
+              </p>
             </div>
 
-            <div className="pillar-block pillar-block--vags">
-              <span className="contact_eyebrow contact_eyebrow--light">
-                Founding Yoga Partner
-              </span>
-              <h2 className="pillar-block__title pillar-block__title--light">
-                About the Vags Club
-              </h2>
-              <p className="pillar-block__subtitle">
-                Certified Instructors &amp; 10 Lakh+ AI Dataset Partner
-              </p>
-              <p className="pillar-block__desc">
-                Vags Club provides certified yoga instructors and partnered with
-                Yoga Flow to record and curate a dataset of over 10 lakh (1
-                million+) images—training our in-house AI yoga model to
-                recognize good and poor posture with studio-level accuracy.
-              </p>
+            <div className="team-flip-grid">
+              {TEAM_CARDS.map((card) => {
+                const isFlipped = flippedCardId === card.id;
+                return (
+                  <article
+                    key={card.id}
+                    className={`team-flip-card ${
+                      card.featured ? 'team-flip-card--featured' : ''
+                    } ${card.isLogo ? 'team-flip-card--partner' : ''} ${
+                      isFlipped ? 'is-flipped' : ''
+                    }`}
+                    onMouseEnter={() => {
+                      if (
+                        window.matchMedia('(hover: hover) and (pointer: fine)')
+                          .matches
+                      ) {
+                        setFlippedCardId(card.id);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (
+                        window.matchMedia('(hover: hover) and (pointer: fine)')
+                          .matches
+                      ) {
+                        setFlippedCardId((prev) =>
+                          prev === card.id ? null : prev
+                        );
+                      }
+                    }}
+                    onClick={() =>
+                      setFlippedCardId((prev) =>
+                        prev === card.id ? null : card.id
+                      )
+                    }
+                  >
+                    <div className="team-flip-card__inner">
+                      {/* Front: Photo/Logo + Name + Position */}
+                      <div className="team-flip-card__face team-flip-card__front">
+                        <div
+                          className={`team-flip-card__media ${
+                            card.isLogo ? 'team-flip-card__media--logo' : ''
+                          }`}
+                        >
+                          <img
+                            src={card.image}
+                            alt={card.alt}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span className="team-flip-card__badge">
+                            {card.badge}
+                          </span>
+                        </div>
 
-              <ul className="vags-pillars">
-                {VAGS_PILLARS.map((item) => (
-                  <li key={item}>
-                    <span className="vags-pillars__check" aria-hidden="true">
-                      ✓
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                        <div className="team-flip-card__meta">
+                          <h3 className="team-flip-card__name">{card.name}</h3>
+                          <p className="team-flip-card__role">{card.role}</p>
+                          <span className="team-flip-card__cue">
+                            <span className="flashcards-hint-desktop">
+                              Flip to read bio ↻
+                            </span>
+                            <span className="flashcards-hint-touch">
+                              Tap to flip ↻
+                            </span>
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Back: Description */}
+                      <div className="team-flip-card__face team-flip-card__back">
+                        <div className="team-flip-card__back-top">
+                          <span className="team-flip-card__badge team-flip-card__badge--back">
+                            {card.badge}
+                          </span>
+                          <button
+                            type="button"
+                            className="team-flip-card__flip-btn"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setFlippedCardId(null);
+                            }}
+                          >
+                            Back ↻
+                          </button>
+                        </div>
+
+                        <div className="team-flip-card__back-body">
+                          <h3 className="team-flip-card__name team-flip-card__name--back">
+                            {card.name}
+                          </h3>
+                          <p className="team-flip-card__role team-flip-card__role--back">
+                            {card.role}
+                          </p>
+                          <p className="team-flip-card__desc">
+                            {card.description}
+                          </p>
+
+                          {card.highlights && (
+                            <ul className="team-flip-card__list">
+                              {card.highlights.map((item) => (
+                                <li key={item}>
+                                  <span
+                                    className="team-flip-card__check"
+                                    aria-hidden="true"
+                                  >
+                                    ✓
+                                  </span>
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
