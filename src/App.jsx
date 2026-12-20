@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import Hero from './components/Hero';
-import ProblemSolutionStage from './components/ProblemSolutionStage';
 import Courses from './components/Courses';
 import Footer from './components/Footer';
 import ActionModal from './components/ActionModal';
@@ -106,7 +105,7 @@ export default function App() {
             onContactClick={navigateContact}
           />
           <main>
-            <ProblemSolutionStage />
+            <section className="blank-section" aria-label="Blank section" />
             <Courses
               scrollY={scrollY}
               onLearnMore={() => setActiveModal('youngYogis')}

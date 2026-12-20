@@ -16,9 +16,27 @@
   --footer-muted: #95a5a1;
 
   --font-display: 'Dosis', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-heading: 'Montserrat', sans-serif;
   --font-body: 'Nunito Sans', sans-serif;
   --font-hand: 'Reenie Beanie', 'Caveat', cursive;
+
+  /* Minimalist Wellness Homepage Tokens */
+  --wl-bg: #faf7f2;
+  --wl-bg-sand: #f3ede3;
+  --wl-bg-sage: #eff2ec;
+  --wl-surface: #ffffff;
+  --wl-surface-soft: #fcf9f4;
+  --wl-ink: #25221e;
+  --wl-ink-soft: #5f584f;
+  --wl-ink-muted: #8a8175;
+  --wl-accent: #8a6f52;
+  --wl-accent-dark: #6d553c;
+  --wl-sage: #5d7063;
+  --wl-border: rgba(37, 34, 30, 0.1);
+  --wl-border-soft: rgba(138, 111, 82, 0.18);
+  --wl-shadow: 0 18px 46px rgba(37, 34, 30, 0.06);
+  --wl-shadow-hover: 0 24px 58px rgba(37, 34, 30, 0.1);
 }
 
 *,

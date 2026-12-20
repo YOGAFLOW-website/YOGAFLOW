@@ -3005,3 +3005,506 @@
     max-width: 132px;
   }
 }
+
+
+/* =====================================================
+   MINIMALIST WELLNESS HOMEPAGE REDESIGN
+   (Preserves AboutPage & ContactPage styles intact)
+   ===================================================== */
+.page-wrapper {
+  background-color: var(--wl-bg);
+}
+
+/* ---------- Hero (Full-Bleed Image with Minimalist Wellness Overlay) ---------- */
+.hero.hero--wellness {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 0;
+  background-color: #1f1c18;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hero.hero--wellness .hero__bg-wrap {
+  position: absolute;
+  inset: -4% 0 -6% 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero.hero--wellness .hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  filter: none;
+  display: block;
+}
+
+.hero.hero--wellness .hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.48) 0%,
+    rgba(0, 0, 0, 0.36) 45%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+.hero.hero--wellness .hero__stage {
+  position: relative;
+  z-index: 4;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero.hero--wellness .hero__nav {
+  padding-top: clamp(20px, 2.2vw, 34px);
+  padding-bottom: clamp(12px, 1.2vw, 18px);
+  border-bottom: 1px solid rgba(250, 247, 242, 0.2);
+}
+
+.hero.hero--wellness .vijnana-logo {
+  color: var(--wl-bg);
+}
+
+.hero.hero--wellness .hero__links {
+  gap: clamp(22px, 3.6vw, 56px);
+}
+
+.hero.hero--wellness .hero__link {
+  color: rgba(250, 247, 242, 0.9);
+  font-size: clamp(14px, 1vw, 16.5px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.hero.hero--wellness .hero__link:hover {
+  color: #ffffff;
+}
+
+.hero.hero--wellness .hero__link::after {
+  background-color: rgba(250, 247, 242, 0.85);
+  height: 1px;
+}
+
+.hero.hero--wellness .hero__join-btn {
+  background: rgba(250, 247, 242, 0.14);
+  border: 1px solid rgba(250, 247, 242, 0.65);
+  color: var(--wl-bg);
+  font-size: clamp(13px, 0.95vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 9px 24px;
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+
+.hero.hero--wellness .hero__join-btn:hover {
+  background: var(--wl-bg);
+  border-color: var(--wl-bg);
+  color: var(--wl-ink);
+}
+
+.hero.hero--wellness .hero__center {
+  margin-top: clamp(20px, 4.5vh, 48px);
+  margin-bottom: auto;
+  padding-bottom: 0;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  margin-bottom: clamp(10px, 1.1vw, 14px);
+  font-family: var(--font-body);
+  font-size: clamp(11px, 0.8vw, 12.5px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f6f0e8;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(24, 19, 15, 0.3);
+  border: 1px solid rgba(250, 247, 242, 0.32);
+  backdrop-filter: blur(6px);
+}
+
+.hero.hero--wellness .hero__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  line-height: 1;
+}
+
+.hero__title-img {
+  width: clamp(260px, 38vw, 520px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 18px rgba(255, 255, 255, 0.28));
+}
+
+.hero.hero--wellness .hero__subtitle {
+  margin-top: clamp(8px, 1vw, 14px);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(16px, 1.25vw, 20px);
+  color: rgba(250, 247, 242, 0.92);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 16px rgba(20, 15, 11, 0.42);
+}
+
+.hero__desc {
+  margin: clamp(12px, 1.2vw, 18px) auto 0;
+  max-width: 620px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(14px, 1.02vw, 16.5px);
+  line-height: 1.65;
+  color: rgba(250, 247, 242, 0.86);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.hero.hero--wellness .hero__cta-btn {
+  margin-top: clamp(18px, 1.9vw, 26px);
+  background: var(--wl-bg);
+  color: var(--wl-ink);
+  border: 1px solid var(--wl-bg);
+  font-size: clamp(13.5px, 0.95vw, 15.5px);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  padding: 12px 32px;
+  box-shadow: 0 12px 28px rgba(20, 15, 11, 0.25);
+}
+
+.hero.hero--wellness .hero__cta-btn:hover {
+  background: var(--wl-accent);
+  border-color: var(--wl-accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Problem / Solution Talking Characters ---------- */
+.convo-stage {
+  background-color: var(--wl-bg);
+}
+
+.convo-stage.is-solution-phase {
+  background-color: var(--wl-bg-sage);
+}
+
+.convo-stage__heading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(36px, 4.2vw, 66px);
+  letter-spacing: 0.04em;
+  color: var(--wl-ink);
+}
+
+.convo-stage__sub {
+  color: var(--wl-ink-soft);
+  font-size: clamp(14.5px, 1.05vw, 17.5px);
+}
+
+.cloud-bubble {
+  background: var(--wl-surface);
+  border: 1px solid rgba(138, 111, 82, 0.2);
+  box-shadow: 0 20px 50px rgba(37, 34, 30, 0.07);
+}
+
+.cloud-bubble--right {
+  border-color: rgba(93, 112, 99, 0.24);
+}
+
+.cloud-lobe {
+  background: var(--wl-surface);
+  border-top: 1px solid rgba(138, 111, 82, 0.18);
+}
+
+.cloud-bubble--right .cloud-lobe {
+  border-top-color: rgba(93, 112, 99, 0.22);
+}
+
+.cloud-bubble__quote {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--wl-ink);
+}
+
+.cloud-puff {
+  background: var(--wl-surface);
+  border: 1px solid rgba(138, 111, 82, 0.2);
+  box-shadow: 0 6px 16px rgba(37, 34, 30, 0.06);
+}
+
+.cloud-bubble--right .cloud-puff {
+  border-color: rgba(93, 112, 99, 0.24);
+}
+
+.convo-stage .social-list--about .social-circle {
+  border: 1px solid rgba(37, 34, 30, 0.16);
+  color: var(--wl-ink-soft);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.convo-stage .social-list--about .social-circle:hover {
+  border-color: var(--wl-ink);
+  color: var(--wl-ink);
+  background: #ffffff;
+}
+
+/* ---------- Courses / Flipping Cards ---------- */
+.courses.courses--wellness {
+  background: linear-gradient(180deg, var(--wl-bg-sage) 0%, #f6f1e9 52%, #efe7db 100%);
+  padding-top: clamp(56px, 7vh, 96px);
+  padding-bottom: clamp(56px, 7vh, 92px);
+}
+
+.courses__wellness-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.courses__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(84px);
+  opacity: 0.6;
+}
+
+.courses__glow--left {
+  width: clamp(280px, 38vw, 560px);
+  height: clamp(280px, 38vw, 560px);
+  top: 8%;
+  left: -120px;
+  background: radial-gradient(circle, rgba(190, 206, 190, 0.5) 0%, rgba(190, 206, 190, 0) 70%);
+}
+
+.courses__glow--right {
+  width: clamp(300px, 40vw, 580px);
+  height: clamp(300px, 40vw, 580px);
+  bottom: 4%;
+  right: -120px;
+  background: radial-gradient(circle, rgba(212, 192, 162, 0.52) 0%, rgba(212, 192, 162, 0) 70%);
+}
+
+.courses__arch {
+  position: absolute;
+  left: 50%;
+  top: -120px;
+  width: min(1180px, 92vw);
+  height: 760px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(138, 111, 82, 0.12);
+}
+
+.courses.courses--wellness .flashcards-header-row {
+  margin-bottom: clamp(22px, 2.8vh, 34px);
+}
+
+.courses.courses--wellness .flashcards-header-row .courses__heading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(36px, 3.8vw, 58px);
+  letter-spacing: 0.04em;
+  color: var(--wl-ink);
+}
+
+.courses.courses--wellness .flashcards-subtitle {
+  color: var(--wl-ink-soft);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--wl-border);
+  box-shadow: 0 6px 20px rgba(37, 34, 30, 0.04);
+  font-weight: 500;
+}
+
+.courses.courses--wellness .course-flip-card--static .course-flip-card__face {
+  background-color: var(--wl-surface);
+  border: 1px solid var(--wl-border);
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: var(--wl-shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.courses.courses--wellness .course-flip-card--static:hover .course-flip-card__face {
+  box-shadow: var(--wl-shadow-hover);
+}
+
+.courses.courses--wellness .course-flip-card--static .course-card__inner {
+  border: none;
+  border-radius: 24px;
+  padding: clamp(20px, 2.2vh, 26px) clamp(18px, 1.5vw, 24px);
+  background: transparent;
+}
+
+.courses.courses--wellness .course-flip-card--static .course-card__inner--back {
+  background-color: var(--wl-surface-soft);
+}
+
+.courses.courses--wellness .course-flip-card__pose-tag,
+.courses.courses--wellness .course-flip-card__badge {
+  color: var(--wl-accent-dark);
+  background: rgba(138, 111, 82, 0.1);
+  border: 1px solid rgba(138, 111, 82, 0.14);
+  font-weight: 600;
+}
+
+.courses.courses--wellness .course-flip-card__btn {
+  background: var(--wl-ink);
+  color: var(--wl-bg);
+}
+
+.courses.courses--wellness .course-card__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(22px, 1.7vw, 28px);
+  letter-spacing: 0.01em;
+  color: var(--wl-ink);
+}
+
+.courses.courses--wellness .course-card__desc {
+  color: var(--wl-ink-soft);
+}
+
+.courses.courses--wellness .course-flip-card__cue {
+  color: var(--wl-ink-muted);
+  font-weight: 500;
+}
+
+.courses.courses--wellness .plum-pill-btn {
+  background-color: var(--wl-ink);
+  color: var(--wl-bg);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px rgba(37, 34, 30, 0.1);
+}
+
+.courses.courses--wellness .plum-pill-btn:hover {
+  background-color: var(--wl-accent);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(138, 111, 82, 0.25);
+}
+
+/* Bottom Dual-Column Banner Card */
+.courses.courses--wellness .courses__wide-card {
+  margin-top: clamp(26px, 3.2vh, 40px);
+  background-color: var(--wl-surface);
+  border: 1px solid var(--wl-border);
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: var(--wl-shadow);
+}
+
+.courses.courses--wellness .courses__wide-inner {
+  border: none;
+  border-radius: 24px;
+  padding: clamp(22px, 2.4vh, 30px) clamp(24px, 3vw, 44px);
+}
+
+.courses.courses--wellness .courses__wide-col:first-child {
+  border-right: 1px solid var(--wl-border);
+}
+
+.courses.courses--wellness .courses__wide-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(22px, 1.7vw, 29px);
+  color: var(--wl-ink);
+}
+
+.courses.courses--wellness .courses__wide-desc {
+  color: var(--wl-ink-soft);
+}
+
+/* ---------- Doodle Footer ---------- */
+.doodle-footer {
+  background-color: var(--wl-bg);
+  color: var(--wl-ink);
+  border-top: 1px solid var(--wl-border);
+}
+
+.doodle-footer__brand .vijnana-logo {
+  color: var(--wl-ink);
+}
+
+.doodle-footer__nav button {
+  color: var(--wl-ink-soft);
+}
+
+.doodle-footer__nav button:hover {
+  color: var(--wl-ink);
+}
+
+.doodle-footer__bottom {
+  border-top: 1px solid var(--wl-border);
+  color: var(--wl-ink-muted);
+}
+
+.doodle-footer__links {
+  color: var(--wl-ink);
+}
+
+.doodle-footer__links a:hover {
+  color: var(--wl-accent);
+}
+
+@media (max-width: 640px) {
+  .hero.hero--wellness .hero__links {
+    border-top-color: rgba(250, 247, 242, 0.2);
+  }
+
+  .courses.courses--wellness .courses__wide-col:first-child {
+    border-right: none;
+    padding-right: 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--wl-border);
+  }
+}
+
+/* ---------- Temporary Blank Section ---------- */
+.blank-section {
+  width: 100%;
+  min-height: 70vh;
+  background-color: var(--wl-bg);
+}
+
+/* ---------- Updated Horizontal YOGA Flow Logo (Exact Image Artwork) ---------- */
+.vijnana-logo {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(8px, 0.7vw, 12px);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.vijnana-logo__icon {
+  height: clamp(32px, 2.8vw, 44px);
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.vijnana-logo__wordmark-img {
+  height: clamp(24px, 2.05vw, 34px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.hero.hero--wellness .vijnana-logo__wordmark-img {
+  filter: drop-shadow(0 1px 10px rgba(255, 255, 255, 0.25));
+}

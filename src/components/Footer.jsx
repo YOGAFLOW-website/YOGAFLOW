@@ -8,9 +8,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-const INK = '#132b2b';
-const PAPER = '#f4f5e4';
-const ACCENT = '#5c7c74';
+const INK = '#25221e';
+const PAPER = '#faf7f2';
+const ACCENT = '#8a6f52';
 const BASE = 240;
 const GROUND = 246;
 

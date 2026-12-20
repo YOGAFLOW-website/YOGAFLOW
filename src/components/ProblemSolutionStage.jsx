@@ -178,7 +178,7 @@ export default function ProblemSolutionStage() {
       ref={sectionRef}
       id="about"
       className={`about convo-stage ${isSolution ? 'is-solution-phase' : 'is-problem-phase'}`}
-      style={{ '--about-bg': '#F4F5E4' }}
+      style={{ '--about-bg': '#FAF7F2' }}
     >
       <div className="site-container convo-stage__container">
         <div className="convo-stage__header">
@@ -258,7 +258,7 @@ export default function ProblemSolutionStage() {
         <svg viewBox="0 0 1920 110" preserveAspectRatio="none">
           <path
             d="M0,52 C260,18 540,92 860,60 C1160,30 1440,16 1710,56 C1805,70 1875,76 1920,68 L1920,110 L0,110 Z"
-            fill="#D9E4DC"
+            fill="#EFF2EC"
           />
         </svg>
       </div>
