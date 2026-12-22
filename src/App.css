@@ -145,18 +145,14 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       rgba(16, 46, 48, 0.56) 0%,
       rgba(18, 52, 52, 0.14) 24%,
       rgba(14, 38, 39, 0.18) 54%,
-      rgba(11, 28, 29, 0.45) 100%
-    ),
-    radial-gradient(
-      ellipse 46% 32% at 50% 56%,
+      rgba(11, 28, 29, 0.45) 100%),
+    radial-gradient(ellipse 46% 32% at 50% 56%,
       rgba(15, 42, 43, 0.42) 0%,
-      rgba(15, 42, 43, 0) 100%
-    );
+      rgba(15, 42, 43, 0) 100%);
 }
 
 /* Top Navbar */
@@ -963,30 +959,36 @@
 }
 
 @keyframes yf-sway {
+
   0%,
   100% {
     transform: rotate(-1.6deg);
   }
+
   50% {
     transform: rotate(1.6deg);
   }
 }
 
 @keyframes yf-float {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-6px);
   }
 }
 
 @keyframes yf-breathe {
+
   0%,
   100% {
     transform: scaleY(1);
   }
+
   50% {
     transform: scaleY(1.035);
   }
@@ -997,9 +999,11 @@
     opacity: 0;
     transform: translate(0, 6px);
   }
+
   30% {
     opacity: 1;
   }
+
   100% {
     opacity: 0;
     transform: translate(10px, -10px);
@@ -1007,13 +1011,16 @@
 }
 
 @keyframes yf-wiggle {
+
   0%,
   100% {
     rotate: 0deg;
   }
+
   25% {
     rotate: -4deg;
   }
+
   75% {
     rotate: 4deg;
   }
@@ -1396,6 +1403,7 @@
 }
 
 @media (max-width: 768px) {
+
   .trail-wrap,
   .contact_trail_hint {
     display: none;
@@ -1697,13 +1705,15 @@
 
 /* Flip button visible on touch devices; hidden on hover-capable laptops */
 @media (hover: hover) and (pointer: fine) {
+
   .course-flip-card__btn,
   .flashcards-hint-touch {
     display: none;
   }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none),
+(pointer: coarse) {
   .flashcards-hint-desktop {
     display: none;
   }
@@ -1761,6 +1771,7 @@
     opacity: 0;
     transform: translateY(10px) scale(0.985);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -2305,10 +2316,12 @@
 }
 
 @keyframes breathing-fade {
+
   0%,
   100% {
     opacity: 0.35;
   }
+
   50% {
     opacity: 0.85;
   }
@@ -2480,11 +2493,9 @@
 .story_photo_scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(19, 43, 43, 0) 55%,
-    rgba(19, 43, 43, 0.8) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(19, 43, 43, 0) 55%,
+      rgba(19, 43, 43, 0.8) 100%);
 }
 
 .story_photo_caption {
@@ -2693,6 +2704,7 @@
 }
 
 @media (max-width: 960px) {
+
   .about-hero__grid,
   .about-pillars {
     grid-template-columns: 1fr;
@@ -2700,6 +2712,7 @@
 }
 
 @media (max-width: 768px) {
+
   #milestone-1,
   #milestone-1-img {
     left: 1402px !important;
@@ -2920,6 +2933,7 @@
 }
 
 @media (max-width: 640px) {
+
   /* Keep Home / About / Contact visible and tappable on phones */
   .hero__nav {
     flex-wrap: wrap;
@@ -3046,12 +3060,10 @@
 .hero.hero--wellness .hero__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.48) 0%,
-    rgba(0, 0, 0, 0.36) 45%,
-    rgba(0, 0, 0, 0.5) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.48) 0%,
+      rgba(0, 0, 0, 0.36) 45%,
+      rgba(0, 0, 0, 0.5) 100%);
 }
 
 .hero.hero--wellness .hero__stage {
@@ -3515,8 +3527,7 @@
 
 /* On light cream footer surface, keep the exact same clean flat wordmark shape in dark ink */
 .doodle-footer__brand .vijnana-logo__wordmark-img {
-  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%)
-    hue-rotate(356deg) brightness(95%) contrast(92%);
+  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%) hue-rotate(356deg) brightness(95%) contrast(92%);
 }
 
 /* Same clean wordmark silhouette on light Courses section heading */
@@ -3525,8 +3536,7 @@
   width: auto;
   display: block;
   object-fit: contain;
-  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%)
-    hue-rotate(356deg) brightness(95%) contrast(92%);
+  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%) hue-rotate(356deg) brightness(95%) contrast(92%);
 }
 
 /* =====================================================
@@ -3563,17 +3573,13 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(12, 18, 18, 0.42) 0%,
       rgba(12, 18, 18, 0.2) 38%,
-      rgba(12, 18, 18, 0) 64%
-    ),
-    linear-gradient(
-      180deg,
+      rgba(12, 18, 18, 0) 64%),
+    linear-gradient(180deg,
       rgba(12, 18, 18, 0.32) 0%,
-      rgba(12, 18, 18, 0) 26%
-    ),
+      rgba(12, 18, 18, 0) 26%),
     rgba(14, 24, 24, 0.22);
 }
 
@@ -3763,12 +3769,10 @@
   }
 
   .hero.hero--editorial .hero__scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(15, 14, 12, 0.56) 0%,
-      rgba(15, 14, 12, 0.42) 55%,
-      rgba(15, 14, 12, 0.52) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(15, 14, 12, 0.56) 0%,
+        rgba(15, 14, 12, 0.42) 55%,
+        rgba(15, 14, 12, 0.52) 100%);
   }
 }
 
@@ -3804,8 +3808,7 @@
   width: auto;
   display: block;
   object-fit: contain;
-  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%)
-    hue-rotate(356deg) brightness(95%) contrast(92%);
+  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%) hue-rotate(356deg) brightness(95%) contrast(92%);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
@@ -3826,8 +3829,7 @@
   width: auto;
   display: inline-block;
   object-fit: contain;
-  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%)
-    hue-rotate(356deg) brightness(95%) contrast(92%);
+  filter: brightness(0) saturate(100%) invert(11%) sepia(8%) saturate(560%) hue-rotate(356deg) brightness(95%) contrast(92%);
   transform: translateY(0.03em);
 }
 
@@ -4309,11 +4311,13 @@
 }
 
 @keyframes inayogPulse {
+
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.45;
     transform: scale(0.85);
@@ -4422,8 +4426,7 @@
 }
 
 .courses.courses--wellness .courses__brand-wordmark {
-  filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(380%)
-    hue-rotate(356deg) brightness(102%) contrast(96%);
+  filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(380%) hue-rotate(356deg) brightness(102%) contrast(96%);
 }
 
 .courses.courses--wellness .flashcards-subtitle {
@@ -4884,4 +4887,207 @@
   .hero.hero--editorial {
     --hero-wave-h: clamp(32px, 7.5vw, 50px);
   }
+}
+
+/* =====================================================
+   SLIDE 2: PROBLEM / SOLUTION STAGE
+   Warm Sand #F4EFE6 & Terracotta Brown #8C5A3C
+   ===================================================== */
+.convo-stage {
+  background-color: #f4efe6;
+  background-image:
+    radial-gradient(ellipse 62% 52% at 16% 24%, rgba(140, 90, 60, 0.08) 0%, rgba(140, 90, 60, 0) 70%),
+    radial-gradient(ellipse 58% 48% at 86% 78%, rgba(140, 90, 60, 0.07) 0%, rgba(140, 90, 60, 0) 72%);
+  padding-top: clamp(14px, 2vh, 26px);
+  padding-bottom: clamp(46px, 6.2vh, 76px);
+  transition: background-color 0.65s ease;
+}
+
+.convo-stage.is-solution-phase {
+  background-color: #8c5a3c;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 82% 20%, rgba(244, 239, 230, 0.14) 0%, rgba(244, 239, 230, 0) 70%),
+    radial-gradient(ellipse 56% 48% at 18% 82%, rgba(31, 45, 36, 0.14) 0%, rgba(31, 45, 36, 0) 72%);
+}
+
+.convo-stage__header {
+  margin-bottom: clamp(10px, 1.5vh, 18px);
+}
+
+.convo-stage__heading {
+  color: #8c5a3c;
+  transition: color 0.5s ease;
+}
+
+.convo-stage.is-solution-phase .convo-stage__heading {
+  color: #f4efe6;
+}
+
+.convo-stage__sub {
+  color: #6b4c39;
+  transition: color 0.5s ease;
+}
+
+.convo-stage.is-solution-phase .convo-stage__sub {
+  color: rgba(244, 239, 230, 0.9);
+}
+
+/* Fluffy speech bubble tuned to Warm Sand & Terracotta Brown */
+.cloud-wrap {
+  padding-top: 28px;
+}
+
+.cloud-bubble {
+  min-height: 126px;
+  border-color: rgba(140, 90, 60, 0.28);
+  background: #ffffff;
+  box-shadow: 0 20px 46px rgba(140, 90, 60, 0.12);
+}
+
+.cloud-bubble--right {
+  border-color: rgba(244, 239, 230, 0.45);
+  box-shadow: 0 22px 50px rgba(42, 24, 14, 0.26);
+}
+
+.cloud-lobe {
+  border-top-color: rgba(140, 90, 60, 0.24);
+}
+
+.cloud-bubble--right .cloud-lobe {
+  border-top-color: rgba(244, 239, 230, 0.4);
+}
+
+.cloud-puff {
+  border-color: rgba(140, 90, 60, 0.28);
+}
+
+.cloud-bubble--right .cloud-puff {
+  border-color: rgba(244, 239, 230, 0.45);
+}
+
+.cloud-bubble__quote {
+  color: #3a2417;
+}
+
+/* Social icons match both phases */
+.convo-stage .social-list--about .social-circle {
+  border-color: rgba(140, 90, 60, 0.34);
+  color: #8c5a3c;
+  background: rgba(244, 239, 230, 0.72);
+}
+
+.convo-stage .social-list--about .social-circle:hover {
+  border-color: #8c5a3c;
+  background: #8c5a3c;
+  color: #f4efe6;
+}
+
+.convo-stage.is-solution-phase .social-list--about .social-circle {
+  border-color: rgba(244, 239, 230, 0.42);
+  color: #f4efe6;
+  background: rgba(244, 239, 230, 0.1);
+}
+
+.convo-stage.is-solution-phase .social-list--about .social-circle:hover {
+  border-color: #f4efe6;
+  background: #f4efe6;
+  color: #8c5a3c;
+}
+
+/* Larger characters with balanced spacing */
+.convo-stage__actors {
+  width: min(980px, 94vw);
+  margin-top: clamp(14px, 2vh, 24px);
+  gap: clamp(18px, 4.5vw, 68px);
+}
+
+.stage-char-img {
+  width: auto;
+  max-width: min(100%, clamp(210px, 27vw, 370px));
+  max-height: 41vh;
+  height: auto;
+  display: block;
+}
+
+.convo-stage__bottom-wave {
+  height: clamp(44px, 6.2vw, 94px);
+  z-index: 5;
+}
+
+@media (max-width: 720px) {
+  .convo-stage__actors {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .stage-char-img {
+    max-width: min(100%, 195px);
+    max-height: 30vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .convo-stage__bottom-wave {
+    height: clamp(32px, 7.5vw, 50px);
+  }
+}
+
+/* =====================================================
+   SLIDE 4: INAYOG DEMO VIDEO (Clean Warm Sand & Terracotta Accents)
+   ===================================================== */
+.products-section {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 42%, rgba(140, 90, 60, 0.14) 0%, rgba(140, 90, 60, 0) 70%),
+    radial-gradient(ellipse 54% 46% at 18% 60%, rgba(140, 90, 60, 0.08) 0%, rgba(140, 90, 60, 0) 72%),
+    #f4efe6;
+}
+
+.products-section__video-frame {
+  border: 1px solid rgba(140, 90, 60, 0.22);
+  box-shadow: 0 28px 64px rgba(58, 36, 23, 0.18);
+}
+
+.products-section__eyebrow {
+  color: #8c5a3c;
+  background: rgba(140, 90, 60, 0.1);
+  border-color: rgba(140, 90, 60, 0.28);
+}
+
+.products-section__title {
+  color: #3a2417;
+}
+
+.products-section__meta {
+  color: #8c5a3c;
+}
+
+.products-section__desc {
+  color: #5c4637;
+}
+
+.products-section__list li {
+  color: #3a2417;
+}
+
+.products-section__check {
+  background: rgba(140, 90, 60, 0.14);
+  color: #8c5a3c;
+}
+
+.products-section__btn {
+  background: #8c5a3c;
+  border-color: #8c5a3c;
+  color: #f4efe6;
+  box-shadow: 0 12px 28px rgba(140, 90, 60, 0.24);
+}
+
+.products-section__btn:hover {
+  background: #6f452c;
+  border-color: #6f452c;
+  color: #ffffff;
+}
+
+.products-section__video-frame {
+  border-color: rgba(140, 90, 60, 0.22);
+  box-shadow: 0 28px 64px rgba(58, 36, 23, 0.18);
 }

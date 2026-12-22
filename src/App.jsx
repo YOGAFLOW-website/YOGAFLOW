@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import Hero from './components/Hero';
+import ProblemSolutionStage from './components/ProblemSolutionStage';
 import Courses from './components/Courses';
 import ProductsSection from './components/ProductsSection';
 import Footer from './components/Footer';
@@ -107,6 +108,7 @@ export default function App() {
             onContactClick={navigateContact}
           />
           <main>
+            <ProblemSolutionStage />
             <Courses
               scrollY={scrollY}
               onLearnMore={() => setActiveModal('youngYogis')}
@@ -114,15 +116,15 @@ export default function App() {
               onNotifyMe={() => setActiveModal('notify')}
             />
             <WaveDivider
-              backFill="rgba(247, 244, 236, 0.24)"
-              fill="#D0DBD2"
+              backFill="rgba(140, 90, 60, 0.26)"
+              fill="#F4EFE6"
               variant="gentle"
             />
             <ProductsSection
               onEarlyAccessClick={() => setActiveModal('online')}
             />
             <WaveDivider
-              backFill="rgba(247, 244, 236, 0.52)"
+              backFill="rgba(140, 90, 60, 0.16)"
               fill="#F7F4EC"
               variant="sweep"
             />

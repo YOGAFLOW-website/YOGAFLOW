@@ -123,9 +123,9 @@ export default function ProblemSolutionStage() {
           scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: '+=2800',
+            end: '+=3400',
             pin: true,
-            scrub: 0.35,
+            scrub: 0.5,
             anticipatePin: 1,
             onUpdate: (self) => {
               const p = self.progress;
@@ -178,7 +178,7 @@ export default function ProblemSolutionStage() {
       ref={sectionRef}
       id="about"
       className={`about convo-stage ${isSolution ? 'is-solution-phase' : 'is-problem-phase'}`}
-      style={{ '--about-bg': '#FAF7F2' }}
+      style={{ '--about-bg': '#F4EFE6' }}
     >
       <div className="site-container convo-stage__container">
         <div className="convo-stage__header">
@@ -253,12 +253,16 @@ export default function ProblemSolutionStage() {
         <SocialIcons direction="vertical" variant="about" />
       </div>
 
-      {/* Preserved organic wave transition into Courses landscape (#D9E4DC) */}
+      {/* Layered organic wave transition into Courses (Sea Moss #5A7863) */}
       <div className="convo-stage__bottom-wave" aria-hidden="true">
-        <svg viewBox="0 0 1920 110" preserveAspectRatio="none">
+        <svg viewBox="0 0 1920 120" preserveAspectRatio="none">
           <path
-            d="M0,52 C260,18 540,92 860,60 C1160,30 1440,16 1710,56 C1805,70 1875,76 1920,68 L1920,110 L0,110 Z"
-            fill="#EFF2EC"
+            d="M0,48 C280,104 620,16 980,62 C1320,104 1620,24 1920,58 L1920,120 L0,120 Z"
+            fill="rgba(208, 219, 210, 0.45)"
+          />
+          <path
+            d="M0,74 C340,34 680,108 1060,64 C1380,26 1660,92 1920,70 L1920,120 L0,120 Z"
+            fill="#5A7863"
           />
         </svg>
       </div>
