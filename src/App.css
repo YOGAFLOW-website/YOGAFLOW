@@ -4119,6 +4119,7 @@
 
 @media (max-width: 980px) {
   .team-flip-grid {
+    width: 100%;
     grid-template-columns: 1fr;
     max-width: 420px;
     margin-inline: auto;
@@ -4126,6 +4127,7 @@
   }
 
   .team-flip-card {
+    width: 100%;
     height: 450px;
   }
 
