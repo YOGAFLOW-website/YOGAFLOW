@@ -16,11 +16,13 @@ export default function AdminPage({ onNavigateHome }) {
     () => window.sessionStorage.getItem(STORAGE_KEY) || ''
   );
   const [inputPasscode, setInputPasscode] = useState('');
+  const [activeTab, setActiveTab] = useState('registrations');
   const [registrations, setRegistrations] = useState([]);
+  const [doubts, setDoubts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const loadRegistrations = useCallback(async (token) => {
+  const loadData = useCallback(async (token) => {
     if (!token) return;
     setLoading(true);
     setError('');
@@ -34,13 +36,14 @@ export default function AdminPage({ onNavigateHome }) {
           window.sessionStorage.removeItem(STORAGE_KEY);
           setPasscode('');
         }
-        throw new Error(data.error || 'Unable to load registrations.');
+        throw new Error(data.error || 'Unable to load records.');
       }
       window.sessionStorage.setItem(STORAGE_KEY, token);
       setPasscode(token);
       setRegistrations(data.registrations || []);
+      setDoubts(data.doubts || []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load registrations.');
+      setError(err instanceof Error ? err.message : 'Unable to load records.');
     } finally {
       setLoading(false);
     }
@@ -59,16 +62,17 @@ export default function AdminPage({ onNavigateHome }) {
             window.sessionStorage.removeItem(STORAGE_KEY);
             setPasscode('');
           }
-          throw new Error(data.error || 'Unable to load registrations.');
+          throw new Error(data.error || 'Unable to load records.');
         }
         if (!cancelled) {
           setRegistrations(data.registrations || []);
+          setDoubts(data.doubts || []);
           setError('');
         }
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Unable to load registrations.');
+          setError(err instanceof Error ? err.message : 'Unable to load records.');
         }
       });
     return () => {
@@ -80,14 +84,18 @@ export default function AdminPage({ onNavigateHome }) {
     e.preventDefault();
     const trimmed = inputPasscode.trim();
     if (!trimmed) return;
-    loadRegistrations(trimmed);
+    loadData(trimmed);
   };
 
   const handleDownloadCsv = async () => {
     if (!passcode) return;
     setError('');
+    const isDoubts = activeTab === 'doubts';
+    const endpoint = isDoubts ? '/api/admin/doubts.csv' : '/api/admin/registrations.csv';
+    const filename = isDoubts ? 'yogaflow-doubts.csv' : 'yogaflow-early-access.csv';
+
     try {
-      const res = await fetch('/api/admin/registrations.csv', {
+      const res = await fetch(endpoint, {
         headers: { Authorization: `Bearer ${passcode}` },
       });
       if (!res.ok) {
@@ -97,7 +105,7 @@ export default function AdminPage({ onNavigateHome }) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'yogaflow-early-access.csv';
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -107,11 +115,15 @@ export default function AdminPage({ onNavigateHome }) {
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (type, id) => {
     if (!passcode) return;
     setError('');
+    const endpoint =
+      type === 'doubts'
+        ? `/api/admin/doubts/${id}`
+        : `/api/admin/registrations/${id}`;
     try {
-      const res = await fetch(`/api/admin/registrations/${id}`, {
+      const res = await fetch(endpoint, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${passcode}` },
       });
@@ -119,7 +131,11 @@ export default function AdminPage({ onNavigateHome }) {
       if (!res.ok || !data.ok) {
         throw new Error(data.error || 'Unable to delete entry.');
       }
-      setRegistrations((prev) => prev.filter((item) => item.id !== id));
+      if (type === 'doubts') {
+        setDoubts((prev) => prev.filter((item) => item.id !== id));
+      } else {
+        setRegistrations((prev) => prev.filter((item) => item.id !== id));
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to delete entry.');
     }
@@ -130,8 +146,11 @@ export default function AdminPage({ onNavigateHome }) {
     setPasscode('');
     setInputPasscode('');
     setRegistrations([]);
+    setDoubts([]);
     setError('');
   };
+
+  const rows = activeTab === 'doubts' ? doubts : registrations;
 
   return (
     <div className="admin-page">
@@ -143,7 +162,7 @@ export default function AdminPage({ onNavigateHome }) {
             onClick={onNavigateHome}
           >
             <img src={yogaflowIcon} alt="" className="admin-page__logo" />
-            <span>YOGA Flow · Early Access Database</span>
+            <span>YOGA Flow · Early Access &amp; Doubts Database</span>
           </button>
           <button
             type="button"
@@ -156,10 +175,10 @@ export default function AdminPage({ onNavigateHome }) {
 
         {!passcode ? (
           <div className="admin-card admin-card--auth">
-            <h1 className="admin-card__title">Early Access Database</h1>
+            <h1 className="admin-card__title">Admin Database</h1>
             <p className="admin-card__sub">
-              Enter your admin passcode to view and export everyone who registered
-              for Early Access.
+              Enter your admin passcode to view and export Early Access
+              registrations and Contact Doubts.
             </p>
             <form className="modal-form" onSubmit={handleLogin}>
               <input
@@ -180,7 +199,7 @@ export default function AdminPage({ onNavigateHome }) {
                 className="plum-pill-btn modal-submit"
                 disabled={loading}
               >
-                {loading ? 'Unlocking...' : 'View Registrations'}
+                {loading ? 'Unlocking...' : 'View Database'}
               </button>
             </form>
           </div>
@@ -188,16 +207,19 @@ export default function AdminPage({ onNavigateHome }) {
           <div className="admin-card">
             <div className="admin-card__head">
               <div>
-                <h1 className="admin-card__title">Early Access Registrations</h1>
+                <h1 className="admin-card__title">
+                  {activeTab === 'doubts' ? 'Submitted Doubts' : 'Early Access Registrations'}
+                </h1>
                 <p className="admin-card__sub">
-                  Total stored: <strong>{registrations.length}</strong>
+                  Early Access: <strong>{registrations.length}</strong> · Doubts:{' '}
+                  <strong>{doubts.length}</strong>
                 </p>
               </div>
               <div className="admin-actions">
                 <button
                   type="button"
                   className="admin-btn admin-btn--secondary"
-                  onClick={() => loadRegistrations(passcode)}
+                  onClick={() => loadData(passcode)}
                   disabled={loading}
                 >
                   {loading ? 'Refreshing...' : 'Refresh'}
@@ -219,16 +241,32 @@ export default function AdminPage({ onNavigateHome }) {
               </div>
             </div>
 
+            <div className="admin-tabs">
+              <button
+                type="button"
+                className={`admin-tab ${activeTab === 'registrations' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('registrations')}
+              >
+                Early Access ({registrations.length})
+              </button>
+              <button
+                type="button"
+                className={`admin-tab ${activeTab === 'doubts' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('doubts')}
+              >
+                Doubts ({doubts.length})
+              </button>
+            </div>
+
             {error && (
               <div className="modal-error" role="alert" style={{ marginBottom: 16 }}>
                 {error}
               </div>
             )}
 
-            {registrations.length === 0 ? (
+            {rows.length === 0 ? (
               <div className="admin-empty">
-                No registrations yet. When someone submits any Join Early Access
-                form on yogaflow.in, it will appear here immediately.
+                No entries yet in this section.
               </div>
             ) : (
               <div className="admin-table-wrap">
@@ -237,19 +275,20 @@ export default function AdminPage({ onNavigateHome }) {
                     <tr>
                       <th>#</th>
                       <th>Date</th>
-                      <th>Section</th>
+                      <th>{activeTab === 'doubts' ? 'Topic' : 'Section'}</th>
                       <th>Name</th>
                       <th>Email</th>
                       <th>Phone</th>
+                      {activeTab === 'doubts' && <th>Doubt</th>}
                       <th />
                     </tr>
                   </thead>
                   <tbody>
-                    {registrations.map((row) => (
+                    {rows.map((row) => (
                       <tr key={row.id}>
                         <td>{row.id}</td>
                         <td>{formatTimestamp(row.submitted_at)}</td>
-                        <td>{row.interest}</td>
+                        <td>{activeTab === 'doubts' ? row.topic : row.interest}</td>
                         <td>{row.name}</td>
                         <td>
                           <a href={`mailto:${row.email}`}>{row.email}</a>
@@ -257,11 +296,14 @@ export default function AdminPage({ onNavigateHome }) {
                         <td>
                           <a href={`tel:${row.phone}`}>{row.phone}</a>
                         </td>
+                        {activeTab === 'doubts' && (
+                          <td className="admin-table__doubt">{row.doubt}</td>
+                        )}
                         <td>
                           <button
                             type="button"
                             className="admin-delete-btn"
-                            onClick={() => handleDelete(row.id)}
+                            onClick={() => handleDelete(activeTab, row.id)}
                           >
                             Delete
                           </button>

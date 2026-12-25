@@ -47,9 +47,14 @@ export default function ContactPage({
   const trailItemRefs = useRef([]);
 
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [topic, setTopic] = useState(DOUBT_TOPICS[0]);
   const [doubt, setDoubt] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [lastSubmittedMessage, setLastSubmittedMessage] = useState('');
 
   // Replicate Gopala Media contact page GSAP cursor-trail hover animation
   useEffect(() => {
@@ -123,13 +128,52 @@ export default function ContactPage({
   }, []);
 
   const composedMessage = doubt.trim()
-    ? `Hi YOGA Flow team!${name.trim() ? ` I'm ${name.trim()}.` : ''} Topic: ${topic}. My doubt: ${doubt.trim()}`
+    ? `Hi YOGA Flow team!${name.trim() ? ` I'm ${name.trim()}.` : ''} Topic: ${topic}.${phone.trim() ? ` Phone: ${phone.trim()}.` : ''}${email.trim() ? ` Email: ${email.trim()}.` : ''} My doubt: ${doubt.trim()}`
     : undefined;
 
-  const handleSubmitDoubt = (e) => {
+  const handleSubmitDoubt = async (e) => {
     e.preventDefault();
-    if (!doubt.trim()) return;
-    setSubmitted(true);
+    if (submitting) return;
+    if (!name.trim() || !email.trim() || !phone.trim() || !doubt.trim()) return;
+
+    setSubmitting(true);
+    setError('');
+
+    const whatsappText = composedMessage;
+
+    try {
+      const response = await fetch('/api/doubt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          topic,
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          doubt: doubt.trim(),
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || 'Could not send your doubt right now. Please try again.');
+      }
+
+      setLastSubmittedMessage(whatsappText || '');
+      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setPhone('');
+      setDoubt('');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Could not send your doubt right now. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -321,13 +365,12 @@ export default function ContactPage({
             {submitted ? (
               <div className="doubts_success" role="status">
                 <p>
-                  <strong>Thank you{name.trim() ? `, ${name.trim()}` : ''}!</strong> Your
-                  doubt under <em>{topic}</em> is ready. You can also send it directly
-                  into WhatsApp for an immediate reply.
+                  <strong>Thank you!</strong> Your doubt under <em>{topic}</em> has
+                  been emailed to the YOGA Flow team. We&apos;ll reach out to you soon!
                 </p>
                 <div className="doubts_actions">
                   <a
-                    href={buildWhatsAppUrl(composedMessage)}
+                    href={buildWhatsAppUrl(lastSubmittedMessage || undefined)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="whatsapp_btn"
@@ -339,7 +382,7 @@ export default function ContactPage({
                     className="doubts_reset_btn"
                     onClick={() => {
                       setSubmitted(false);
-                      setDoubt('');
+                      setError('');
                     }}
                   >
                     Ask Another Question
@@ -363,11 +406,31 @@ export default function ContactPage({
 
                 <input
                   type="text"
+                  required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name (optional)"
+                  placeholder="Your name"
                   className="doubts_input"
                 />
+
+                <div className="doubts_row">
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Your email address"
+                    className="doubts_input"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Your phone number"
+                    className="doubts_input"
+                  />
+                </div>
 
                 <textarea
                   required
@@ -378,9 +441,19 @@ export default function ContactPage({
                   className="doubts_textarea"
                 />
 
+                {error && (
+                  <div className="modal-error" role="alert">
+                    {error}
+                  </div>
+                )}
+
                 <div className="doubts_actions">
-                  <button type="submit" className="plum-pill-btn">
-                    Send Doubt to Team
+                  <button
+                    type="submit"
+                    className="plum-pill-btn"
+                    disabled={submitting}
+                  >
+                    {submitting ? 'Sending...' : 'Send Doubt to Team'}
                   </button>
                   <a
                     href={buildWhatsAppUrl(composedMessage)}
