@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://yogaflow.in',
+        target: 'https://yogaflow.flowyoga280.workers.dev',
         changeOrigin: true,
       },
     },
