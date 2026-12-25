@@ -27,6 +27,15 @@ export function VijnanaLogo({ className = '', size = 'md' }) {
 export function SocialIcons({ direction = 'vertical', variant = 'about' }) {
   const socials = [
     {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/people/inayog/61597849257781/',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="social-icon-svg">
+          <path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.2-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.6v3h2.6V21h3.3z" />
+        </svg>
+      ),
+    },
+    {
       name: 'Instagram',
       href: 'https://www.instagram.com/yogaflow_co/',
       icon: (
