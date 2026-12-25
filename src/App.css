@@ -822,6 +822,20 @@
   margin-top: 6px;
 }
 
+.modal-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.modal-error {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: rgba(180, 50, 50, 0.1);
+  color: #8f2424;
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .modal-success {
   margin-top: 22px;
   padding: 14px 16px;

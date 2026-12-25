@@ -97,7 +97,7 @@ export default function Hero({
             className="hero__try-btn"
             onClick={onJoinClick}
           >
-            Try for free
+            Join Early Access
           </button>
         </header>
 

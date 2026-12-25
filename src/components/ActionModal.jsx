@@ -2,49 +2,78 @@ import React, { useState } from 'react';
 
 const MODAL_COPY = {
   join: {
-    title: 'Try YOGA Flow for Free',
+    title: 'Join Early Access',
     subtitle:
-      'Begin your journey toward mindful movement, breath awareness, and inner balance.',
-    cta: 'Start Free Trial',
+      'Be among the first to experience YOGA Flow. Leave your details below and we will reach out once the product is live.',
+    cta: 'Join Early Access',
   },
   youngYogis: {
     title: 'Abhyasa for Young Yogis',
     subtitle:
       'A unique yoga program thoughtfully crafted for children between the age of 7 and 17 — building focus, posture, calm, and joyful strength.',
-    cta: 'Register Interest',
+    cta: 'Join Early Access',
   },
   online: {
-    title: 'Online Courses Interest',
+    title: 'Join Early Access for Inayog',
     subtitle:
-      'We are initially targeting offline courses, and if interest is high we will bring YOGA Flow online soon.',
-    cta: 'Count Me In',
+      'Inayog launches in January 2027. Leave your details below and we will reach out once the product is live.',
+    cta: 'Join Early Access',
   },
   notify: {
-    title: 'Upcoming Courses',
+    title: 'Join Early Access',
     subtitle:
-      'We are already designing more unique courses for Everyone. Leave your email to be notified first.',
-    cta: 'Notify Me',
+      'We are already designing more unique courses for everyone. Leave your details below to be notified when we go live.',
+    cta: 'Join Early Access',
   },
 };
 
-export default function ActionModal({ activeModal, onClose }) {
+function ActionModalDialog({ activeModal, onClose }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
-
-  if (!activeModal) return null;
 
   const content = MODAL_COPY[activeModal] || MODAL_COPY.join;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError('');
+
+    try {
+      const response = await fetch('/api/early-access', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          interest: content.title,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || 'Could not submit your registration. Please try again.');
+      }
+
+      setSubmitted(true);
       setName('');
       setEmail('');
-      onClose();
-    }, 1800);
+      setPhone('');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Could not submit your registration. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -72,8 +101,8 @@ export default function ActionModal({ activeModal, onClose }) {
           <p className="modal-subtitle">{content.subtitle}</p>
 
           {submitted ? (
-            <div className="modal-success">
-              Thank you! We have noted your interest and will reach out soon.
+            <div className="modal-success" role="status">
+              Thank you! We&apos;ll reach out to you once the product is live.
             </div>
           ) : (
             <form className="modal-form" onSubmit={handleSubmit}>
@@ -93,13 +122,42 @@ export default function ActionModal({ activeModal, onClose }) {
                 placeholder="Your email address"
                 className="modal-input"
               />
-              <button type="submit" className="plum-pill-btn modal-submit">
-                {content.cta}
+              <input
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="Your phone number"
+                className="modal-input"
+              />
+              {error && (
+                <div className="modal-error" role="alert">
+                  {error}
+                </div>
+              )}
+              <button
+                type="submit"
+                className="plum-pill-btn modal-submit"
+                disabled={submitting}
+              >
+                {submitting ? 'Submitting...' : content.cta}
               </button>
             </form>
           )}
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ActionModal({ activeModal, onClose }) {
+  if (!activeModal) return null;
+
+  return (
+    <ActionModalDialog
+      key={activeModal}
+      activeModal={activeModal}
+      onClose={onClose}
+    />
   );
 }

@@ -201,7 +201,7 @@ export default function Courses({
                             onLearnMore();
                           }}
                         >
-                          Learn More
+                          Join Early Access
                         </button>
                       </div>
                     </div>
@@ -231,7 +231,7 @@ export default function Courses({
                 className="plum-pill-btn"
                 onClick={onInterested}
               >
-                I’m Interested
+                Join Early Access
               </button>
             </div>
 
@@ -248,7 +248,7 @@ export default function Courses({
                 className="plum-pill-btn"
                 onClick={onNotifyMe}
               >
-                Notify Me
+                Join Early Access
               </button>
             </div>
           </div>

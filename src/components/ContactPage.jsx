@@ -191,7 +191,7 @@ export default function ContactPage({
             className="hero__join-btn contact-topbar__join"
             onClick={onJoinClick}
           >
-            Join Now
+            Join Early Access
           </button>
         </header>
       </div>
