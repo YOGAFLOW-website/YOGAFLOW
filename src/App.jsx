@@ -116,7 +116,6 @@ export default function App() {
               onNotifyMe={() => setActiveModal('notify')}
             />
             <WaveDivider
-              backFill="rgba(140, 90, 60, 0.26)"
               fill="#F4EFE6"
               variant="gentle"
             />
@@ -124,7 +123,6 @@ export default function App() {
               onEarlyAccessClick={() => setActiveModal('online')}
             />
             <WaveDivider
-              backFill="rgba(140, 90, 60, 0.16)"
               fill="#F7F4EC"
               variant="sweep"
             />

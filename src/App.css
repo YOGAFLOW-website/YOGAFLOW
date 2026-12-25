@@ -4895,7 +4895,8 @@
    SLIDE 2: PROBLEM / SOLUTION STAGE
    Warm Sand #F4EFE6 & Terracotta Brown #8C5A3C
    ===================================================== */
-.convo-stage {
+.convo-stage,
+.convo-stage.is-solution-phase {
   background-color: #f4efe6;
   background-image:
     radial-gradient(ellipse 62% 52% at 16% 24%, rgba(140, 90, 60, 0.08) 0%, rgba(140, 90, 60, 0) 70%),
@@ -4905,33 +4906,20 @@
   transition: background-color 0.65s ease;
 }
 
-.convo-stage.is-solution-phase {
-  background-color: #8c5a3c;
-  background-image:
-    radial-gradient(ellipse 60% 50% at 82% 20%, rgba(244, 239, 230, 0.14) 0%, rgba(244, 239, 230, 0) 70%),
-    radial-gradient(ellipse 56% 48% at 18% 82%, rgba(31, 45, 36, 0.14) 0%, rgba(31, 45, 36, 0) 72%);
-}
-
 .convo-stage__header {
   margin-bottom: clamp(10px, 1.5vh, 18px);
 }
 
-.convo-stage__heading {
+.convo-stage__heading,
+.convo-stage.is-solution-phase .convo-stage__heading {
   color: #8c5a3c;
   transition: color 0.5s ease;
 }
 
-.convo-stage.is-solution-phase .convo-stage__heading {
-  color: #f4efe6;
-}
-
-.convo-stage__sub {
+.convo-stage__sub,
+.convo-stage.is-solution-phase .convo-stage__sub {
   color: #6b4c39;
   transition: color 0.5s ease;
-}
-
-.convo-stage.is-solution-phase .convo-stage__sub {
-  color: rgba(244, 239, 230, 0.9);
 }
 
 /* Fluffy speech bubble tuned to Warm Sand & Terracotta Brown */
@@ -4939,32 +4927,22 @@
   padding-top: 28px;
 }
 
-.cloud-bubble {
+.cloud-bubble,
+.cloud-bubble--right {
   min-height: 126px;
   border-color: rgba(140, 90, 60, 0.28);
   background: #ffffff;
   box-shadow: 0 20px 46px rgba(140, 90, 60, 0.12);
 }
 
-.cloud-bubble--right {
-  border-color: rgba(244, 239, 230, 0.45);
-  box-shadow: 0 22px 50px rgba(42, 24, 14, 0.26);
-}
-
-.cloud-lobe {
+.cloud-lobe,
+.cloud-bubble--right .cloud-lobe {
   border-top-color: rgba(140, 90, 60, 0.24);
 }
 
-.cloud-bubble--right .cloud-lobe {
-  border-top-color: rgba(244, 239, 230, 0.4);
-}
-
-.cloud-puff {
-  border-color: rgba(140, 90, 60, 0.28);
-}
-
+.cloud-puff,
 .cloud-bubble--right .cloud-puff {
-  border-color: rgba(244, 239, 230, 0.45);
+  border-color: rgba(140, 90, 60, 0.28);
 }
 
 .cloud-bubble__quote {
@@ -4972,28 +4950,18 @@
 }
 
 /* Social icons match both phases */
-.convo-stage .social-list--about .social-circle {
+.convo-stage .social-list--about .social-circle,
+.convo-stage.is-solution-phase .social-list--about .social-circle {
   border-color: rgba(140, 90, 60, 0.34);
   color: #8c5a3c;
   background: rgba(244, 239, 230, 0.72);
 }
 
-.convo-stage .social-list--about .social-circle:hover {
+.convo-stage .social-list--about .social-circle:hover,
+.convo-stage.is-solution-phase .social-list--about .social-circle:hover {
   border-color: #8c5a3c;
   background: #8c5a3c;
   color: #f4efe6;
-}
-
-.convo-stage.is-solution-phase .social-list--about .social-circle {
-  border-color: rgba(244, 239, 230, 0.42);
-  color: #f4efe6;
-  background: rgba(244, 239, 230, 0.1);
-}
-
-.convo-stage.is-solution-phase .social-list--about .social-circle:hover {
-  border-color: #f4efe6;
-  background: #f4efe6;
-  color: #8c5a3c;
 }
 
 /* Larger characters with balanced spacing */

@@ -129,13 +129,9 @@ export default function Hero({
         </div>
       </div>
 
-      {/* Layered organic wave emerging directly into Warm Sand (#F4EFE6) */}
+      {/* Single organic wave emerging directly into Warm Sand (#F4EFE6) */}
       <div className="hero__wave-edge" aria-hidden="true">
         <svg viewBox="0 0 1920 120" preserveAspectRatio="none">
-          <path
-            d="M0,48 C280,104 620,16 980,62 C1320,104 1620,24 1920,58 L1920,120 L0,120 Z"
-            fill="rgba(140, 90, 60, 0.24)"
-          />
           <path
             d="M0,74 C340,34 680,108 1060,64 C1380,26 1660,92 1920,70 L1920,120 L0,120 Z"
             fill="#F4EFE6"
