@@ -148,7 +148,7 @@ export default function ContactPage({
 
           <nav className="hero__links" aria-label="Primary Navigation">
             <a
-              href="#home"
+              href="/"
               className="hero__link contact-topbar__link"
               onClick={(e) => {
                 e.preventDefault();
@@ -158,7 +158,7 @@ export default function ContactPage({
               Home
             </a>
             <a
-              href="#/about"
+              href="/about"
               className="hero__link contact-topbar__link"
               onClick={(e) => {
                 e.preventDefault();
@@ -168,7 +168,7 @@ export default function ContactPage({
               About Us
             </a>
             <a
-              href="#contact"
+              href="/contact"
               className="hero__link contact-topbar__link is-active"
               onClick={(e) => e.preventDefault()}
             >

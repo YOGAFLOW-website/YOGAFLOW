@@ -5,7 +5,7 @@ import yogaflowWordmarkWhite from '../assets/yogaflow-wordmark-white.png';
 export function VijnanaLogo({ className = '', size = 'md' }) {
   return (
     <a
-      href="#home"
+      href="/"
       className={`vijnana-logo vijnana-logo--${size} ${className}`}
       aria-label="YOGA Flow Home"
     >

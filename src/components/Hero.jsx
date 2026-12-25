@@ -56,11 +56,11 @@ export default function Hero({
           </a>
 
           <nav className="hero__links" aria-label="Primary Navigation">
-            <a href="#home" className="hero__link" onClick={scrollToHome}>
+            <a href="/" className="hero__link" onClick={scrollToHome}>
               Home
             </a>
             <a
-              href="#/about"
+              href="/about"
               className="hero__link"
               onClick={(e) => {
                 if (onAboutClick) {
@@ -72,7 +72,7 @@ export default function Hero({
               About Us
             </a>
             <a
-              href="#/contact"
+              href="/contact"
               className="hero__link"
               onClick={(e) => {
                 if (onContactClick) {

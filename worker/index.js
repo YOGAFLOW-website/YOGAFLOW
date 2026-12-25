@@ -275,6 +275,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    if (url.hostname === 'www.yogaflow.in' && !url.pathname.startsWith('/api/')) {
+      return Response.redirect(`https://yogaflow.in${url.pathname}${url.search}`, 301);
+    }
+
     if (url.pathname.startsWith('/api/') && request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }

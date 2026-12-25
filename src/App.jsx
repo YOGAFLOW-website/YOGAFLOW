@@ -11,23 +11,69 @@ import ContactPage from './components/ContactPage';
 import AdminPage from './components/AdminPage';
 import './App.css';
 
-function getPageFromHash() {
-  if (window.location.hash === '#/admin') return 'admin';
-  if (window.location.hash === '#/contact') return 'contact';
-  if (window.location.hash === '#/about') return 'about';
+const PAGE_META = {
+  home: {
+    title: 'YOGA Flow (YogaFlow) — Rishikesh Yoga & AI Posture Correction',
+    description:
+      'YOGA Flow (YogaFlow) brings authentic Rishikesh yoga home with Inayog—real-time AI posture correction for desk-hour back and neck pain, trained on 10 lakh+ images with Vags Club instructors.',
+    canonical: 'https://yogaflow.in/',
+    robots: 'index, follow, max-image-preview:large',
+  },
+  about: {
+    title: 'About YOGA Flow (YogaFlow) — Rishikesh Roots, Founders & Vags Club',
+    description:
+      'Discover how YOGA Flow started in Rishikesh with founders Parth Gaur and Aditya Singh, partnered with Vags Club, and built Inayog AI posture correction.',
+    canonical: 'https://yogaflow.in/about',
+    robots: 'index, follow, max-image-preview:large',
+  },
+  contact: {
+    title: 'Contact YOGA Flow (YogaFlow) — Reach Parth Gaur & Aditya Singh',
+    description:
+      'Connect with the YOGA Flow team on WhatsApp, email, or Instagram for questions about Inayog, AI posture correction, or Vags Club.',
+    canonical: 'https://yogaflow.in/contact',
+    robots: 'index, follow, max-image-preview:large',
+  },
+  admin: {
+    title: 'YOGA Flow — Early Access Database',
+    description: 'Private early access registrations view.',
+    canonical: 'https://yogaflow.in/',
+    robots: 'noindex, nofollow',
+  },
+};
+
+function getPageFromLocation() {
+  const { hash, pathname } = window.location;
+  if (hash === '#/admin' || pathname === '/admin') return 'admin';
+  if (hash === '#/contact' || pathname === '/contact') return 'contact';
+  if (hash === '#/about' || pathname === '/about') return 'about';
   return 'home';
 }
 
 export default function App() {
   const [scrollY, setScrollY] = useState(0);
   const [activeModal, setActiveModal] = useState(null);
-  const [page, setPage] = useState(getPageFromHash);
+  const [page, setPage] = useState(getPageFromLocation);
 
   useEffect(() => {
-    const onHashChange = () => setPage(getPageFromHash());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const syncRoute = () => setPage(getPageFromLocation());
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
+
+  useEffect(() => {
+    const meta = PAGE_META[page] || PAGE_META.home;
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+    const robotsEl = document.querySelector('meta[name="robots"]');
+    if (robotsEl) robotsEl.setAttribute('content', meta.robots);
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    if (canonEl) canonEl.setAttribute('href', meta.canonical);
+  }, [page]);
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -51,13 +97,13 @@ export default function App() {
 
   const navigateAbout = useCallback(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    window.location.hash = '#/about';
+    window.history.pushState(null, '', '/about');
     setPage('about');
   }, []);
 
   const navigateContact = useCallback(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    window.location.hash = '#/contact';
+    window.history.pushState(null, '', '/contact');
     setPage('contact');
   }, []);
 
@@ -65,7 +111,7 @@ export default function App() {
     (sectionId) => {
       if (page !== 'home') {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-        window.location.hash = '#/';
+        window.history.pushState(null, '', '/');
         setPage('home');
         if (sectionId && sectionId !== 'home') {
           setTimeout(() => {
