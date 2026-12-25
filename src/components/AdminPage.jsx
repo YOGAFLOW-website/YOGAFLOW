@@ -16,7 +16,6 @@ export default function AdminPage({ onNavigateHome }) {
     () => window.sessionStorage.getItem(STORAGE_KEY) || ''
   );
   const [inputPasscode, setInputPasscode] = useState('');
-  const [activeTab, setActiveTab] = useState('registrations');
   const [registrations, setRegistrations] = useState([]);
   const [doubts, setDoubts] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -87,10 +86,10 @@ export default function AdminPage({ onNavigateHome }) {
     loadData(trimmed);
   };
 
-  const handleDownloadCsv = async () => {
+  const handleDownloadCsv = async (type) => {
     if (!passcode) return;
     setError('');
-    const isDoubts = activeTab === 'doubts';
+    const isDoubts = type === 'doubts';
     const endpoint = isDoubts ? '/api/admin/doubts.csv' : '/api/admin/registrations.csv';
     const filename = isDoubts ? 'yogaflow-doubts.csv' : 'yogaflow-early-access.csv';
 
@@ -150,8 +149,6 @@ export default function AdminPage({ onNavigateHome }) {
     setError('');
   };
 
-  const rows = activeTab === 'doubts' ? doubts : registrations;
-
   return (
     <div className="admin-page">
       <div className="site-container admin-page__wrap">
@@ -204,116 +201,159 @@ export default function AdminPage({ onNavigateHome }) {
             </form>
           </div>
         ) : (
-          <div className="admin-card">
-            <div className="admin-card__head">
-              <div>
-                <h1 className="admin-card__title">
-                  {activeTab === 'doubts' ? 'Submitted Doubts' : 'Early Access Registrations'}
-                </h1>
-                <p className="admin-card__sub">
-                  Early Access: <strong>{registrations.length}</strong> · Doubts:{' '}
-                  <strong>{doubts.length}</strong>
-                </p>
-              </div>
-              <div className="admin-actions">
-                <button
-                  type="button"
-                  className="admin-btn admin-btn--secondary"
-                  onClick={() => loadData(passcode)}
-                  disabled={loading}
-                >
-                  {loading ? 'Refreshing...' : 'Refresh'}
-                </button>
-                <button
-                  type="button"
-                  className="admin-btn admin-btn--primary"
-                  onClick={handleDownloadCsv}
-                >
-                  Download CSV
-                </button>
-                <button
-                  type="button"
-                  className="admin-btn admin-btn--ghost"
-                  onClick={handleSignOut}
-                >
-                  Lock
-                </button>
-              </div>
-            </div>
-
-            <div className="admin-tabs">
-              <button
-                type="button"
-                className={`admin-tab ${activeTab === 'registrations' ? 'is-active' : ''}`}
-                onClick={() => setActiveTab('registrations')}
-              >
-                Early Access ({registrations.length})
-              </button>
-              <button
-                type="button"
-                className={`admin-tab ${activeTab === 'doubts' ? 'is-active' : ''}`}
-                onClick={() => setActiveTab('doubts')}
-              >
-                Doubts ({doubts.length})
-              </button>
-            </div>
-
+          <div className="admin-stack">
             {error && (
-              <div className="modal-error" role="alert" style={{ marginBottom: 16 }}>
+              <div className="modal-error" role="alert">
                 {error}
               </div>
             )}
 
-            {rows.length === 0 ? (
-              <div className="admin-empty">
-                No entries yet in this section.
+            <section className="admin-card">
+              <div className="admin-card__head">
+                <div>
+                  <h1 className="admin-card__title">Early Access Registrations</h1>
+                  <p className="admin-card__sub">
+                    Total stored: <strong>{registrations.length}</strong>
+                  </p>
+                </div>
+                <div className="admin-actions">
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--secondary"
+                    onClick={() => loadData(passcode)}
+                    disabled={loading}
+                  >
+                    {loading ? 'Refreshing...' : 'Refresh'}
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--primary"
+                    onClick={() => handleDownloadCsv('registrations')}
+                  >
+                    Download CSV
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--ghost"
+                    onClick={handleSignOut}
+                  >
+                    Lock
+                  </button>
+                </div>
               </div>
-            ) : (
-              <div className="admin-table-wrap">
-                <table className="admin-table">
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Date</th>
-                      <th>{activeTab === 'doubts' ? 'Topic' : 'Section'}</th>
-                      <th>Name</th>
-                      <th>Email</th>
-                      <th>Phone</th>
-                      {activeTab === 'doubts' && <th>Doubt</th>}
-                      <th />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((row) => (
-                      <tr key={row.id}>
-                        <td>{row.id}</td>
-                        <td>{formatTimestamp(row.submitted_at)}</td>
-                        <td>{activeTab === 'doubts' ? row.topic : row.interest}</td>
-                        <td>{row.name}</td>
-                        <td>
-                          <a href={`mailto:${row.email}`}>{row.email}</a>
-                        </td>
-                        <td>
-                          <a href={`tel:${row.phone}`}>{row.phone}</a>
-                        </td>
-                        {activeTab === 'doubts' && (
-                          <td className="admin-table__doubt">{row.doubt}</td>
-                        )}
-                        <td>
-                          <button
-                            type="button"
-                            className="admin-delete-btn"
-                            onClick={() => handleDelete(activeTab, row.id)}
-                          >
-                            Delete
-                          </button>
-                        </td>
+
+              {registrations.length === 0 ? (
+                <div className="admin-empty">No early access registrations yet.</div>
+              ) : (
+                <div className="admin-table-wrap">
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Section</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th />
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {registrations.map((row) => (
+                        <tr key={row.id}>
+                          <td>{row.id}</td>
+                          <td>{formatTimestamp(row.submitted_at)}</td>
+                          <td>{row.interest}</td>
+                          <td>{row.name}</td>
+                          <td>
+                            <a href={`mailto:${row.email}`}>{row.email}</a>
+                          </td>
+                          <td>
+                            <a href={`tel:${row.phone}`}>{row.phone}</a>
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="admin-delete-btn"
+                              onClick={() => handleDelete('registrations', row.id)}
+                            >
+                              Delete
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+
+            <section className="admin-card">
+              <div className="admin-card__head">
+                <div>
+                  <h2 className="admin-card__title">Submitted Doubts</h2>
+                  <p className="admin-card__sub">
+                    Total stored: <strong>{doubts.length}</strong>
+                  </p>
+                </div>
+                <div className="admin-actions">
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--primary"
+                    onClick={() => handleDownloadCsv('doubts')}
+                  >
+                    Download Doubts CSV
+                  </button>
+                </div>
               </div>
-            )}
+
+              {doubts.length === 0 ? (
+                <div className="admin-empty">No doubts submitted yet.</div>
+              ) : (
+                <div className="admin-table-wrap">
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Topic</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Doubt</th>
+                        <th />
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {doubts.map((row) => (
+                        <tr key={row.id}>
+                          <td>{row.id}</td>
+                          <td>{formatTimestamp(row.submitted_at)}</td>
+                          <td>{row.topic}</td>
+                          <td>{row.name}</td>
+                          <td>
+                            <a href={`mailto:${row.email}`}>{row.email}</a>
+                          </td>
+                          <td>
+                            <a href={`tel:${row.phone}`}>{row.phone}</a>
+                          </td>
+                          <td className="admin-table__doubt">{row.doubt}</td>
+                          <td>
+                            <button
+                              type="button"
+                              className="admin-delete-btn"
+                              onClick={() => handleDelete('doubts', row.id)}
+                            >
+                              Delete
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
           </div>
         )}
       </div>

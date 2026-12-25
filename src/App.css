@@ -5275,6 +5275,12 @@
   color: #ffffff;
 }
 
+.admin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .admin-table__doubt {
   white-space: normal !important;
   min-width: 220px;
