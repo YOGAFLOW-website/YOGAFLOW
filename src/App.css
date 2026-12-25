@@ -5075,3 +5075,167 @@
   border-color: rgba(140, 90, 60, 0.22);
   box-shadow: 0 28px 64px rgba(58, 36, 23, 0.18);
 }
+
+/* =====================================================
+   PRIVATE ADMIN / EARLY ACCESS DATABASE VIEW (#/admin)
+   ===================================================== */
+.admin-page {
+  min-height: 100vh;
+  background: #f4efe6;
+  color: #1f2d24;
+  padding: 28px 0 64px;
+}
+
+.admin-page__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.admin-page__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  color: #125259;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-page__logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.admin-page__back-btn {
+  background: #ffffff;
+  border: 1px solid rgba(18, 82, 89, 0.2);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #125259;
+  cursor: pointer;
+}
+
+.admin-card {
+  background: #ffffff;
+  border: 1px solid rgba(140, 90, 60, 0.18);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 18px 44px rgba(58, 36, 23, 0.08);
+}
+
+.admin-card--auth {
+  max-width: 440px;
+  margin: 48px auto 0;
+}
+
+.admin-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-card__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: #125259;
+}
+
+.admin-card__sub {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: #5c4637;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-btn {
+  border-radius: 9999px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.admin-btn--primary {
+  background: #125259;
+  color: #ffffff;
+}
+
+.admin-btn--secondary {
+  background: #f4efe6;
+  border-color: rgba(140, 90, 60, 0.28);
+  color: #3a2417;
+}
+
+.admin-btn--ghost {
+  background: transparent;
+  border-color: rgba(31, 45, 36, 0.2);
+  color: #1f2d24;
+}
+
+.admin-empty {
+  padding: 32px;
+  text-align: center;
+  border-radius: 12px;
+  background: #faf7f2;
+  color: #5c4637;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee7dc;
+  white-space: nowrap;
+}
+
+.admin-table th {
+  font-weight: 600;
+  color: #8c5a3c;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-table td a {
+  color: #125259;
+  text-decoration: underline;
+}
+
+.admin-delete-btn {
+  background: none;
+  border: 1px solid rgba(180, 50, 50, 0.25);
+  color: #8f2424;
+  border-radius: 9999px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+}

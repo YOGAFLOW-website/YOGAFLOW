@@ -10,11 +10,35 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+function escapeCsvCell(value) {
+  const str = String(value ?? '');
+  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { 'Content-Type': 'application/json' },
   });
+}
+
+function isAuthorizedAdmin(request, env) {
+  const expected = env.ADMIN_PASSWORD;
+  if (!expected) return false;
+
+  const authHeader = request.headers.get('Authorization') || '';
+  const provided = authHeader.startsWith('Bearer ')
+    ? authHeader.slice(7).trim()
+    : '';
+
+  if (provided.length !== expected.length) return false;
+
+  let diff = 0;
+  for (let i = 0; i < expected.length; i += 1) {
+    diff |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
+  }
+  return diff === 0;
 }
 
 async function saveToDatabase(env, record) {
@@ -180,6 +204,66 @@ async function handleEarlyAccess(request, env) {
   });
 }
 
+async function handleAdminList(request, env, asCsv = false) {
+  if (!isAuthorizedAdmin(request, env)) {
+    return jsonResponse({ ok: false, error: 'Invalid admin passcode.' }, 401);
+  }
+
+  if (!env.DB) {
+    return jsonResponse({ ok: false, error: 'Database binding is not configured.' }, 500);
+  }
+
+  const query = await env.DB.prepare(
+    'SELECT id, submitted_at, interest, name, email, phone FROM early_access_registrations ORDER BY id DESC'
+  ).all();
+
+  const rows = query.results || [];
+
+  if (!asCsv) {
+    return jsonResponse({ ok: true, registrations: rows });
+  }
+
+  const header = ['Timestamp (UTC)', 'Section', 'Name', 'Email', 'Phone']
+    .map(escapeCsvCell)
+    .join(',');
+  const lines = rows.map((r) =>
+    [r.submitted_at, r.interest, r.name, r.email, r.phone]
+      .map(escapeCsvCell)
+      .join(',')
+  );
+  const csv = [header, ...lines].join('\r\n');
+
+  return new Response(csv, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': 'attachment; filename="yogaflow-early-access.csv"',
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+async function handleAdminDelete(request, env, idParam) {
+  if (!isAuthorizedAdmin(request, env)) {
+    return jsonResponse({ ok: false, error: 'Invalid admin passcode.' }, 401);
+  }
+
+  const id = Number(idParam);
+  if (!Number.isInteger(id) || id <= 0) {
+    return jsonResponse({ ok: false, error: 'Invalid registration ID.' }, 400);
+  }
+
+  if (!env.DB) {
+    return jsonResponse({ ok: false, error: 'Database binding is not configured.' }, 500);
+  }
+
+  await env.DB.prepare('DELETE FROM early_access_registrations WHERE id = ?1')
+    .bind(id)
+    .run();
+
+  return jsonResponse({ ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -187,6 +271,28 @@ export default {
     if (url.pathname === '/api/early-access') {
       if (request.method === 'POST') {
         return handleEarlyAccess(request, env);
+      }
+      return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+    }
+
+    if (url.pathname === '/api/admin/registrations') {
+      if (request.method === 'GET') {
+        return handleAdminList(request, env, false);
+      }
+      return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+    }
+
+    if (url.pathname === '/api/admin/registrations.csv') {
+      if (request.method === 'GET') {
+        return handleAdminList(request, env, true);
+      }
+      return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+    }
+
+    if (url.pathname.startsWith('/api/admin/registrations/')) {
+      const id = url.pathname.slice('/api/admin/registrations/'.length);
+      if (request.method === 'DELETE') {
+        return handleAdminDelete(request, env, id);
       }
       return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
     }

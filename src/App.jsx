@@ -8,9 +8,11 @@ import WaveDivider from './components/WaveDivider';
 import ActionModal from './components/ActionModal';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
+import AdminPage from './components/AdminPage';
 import './App.css';
 
 function getPageFromHash() {
+  if (window.location.hash === '#/admin') return 'admin';
   if (window.location.hash === '#/contact') return 'contact';
   if (window.location.hash === '#/about') return 'about';
   return 'home';
@@ -85,7 +87,9 @@ export default function App() {
 
   return (
     <div className="page-wrapper">
-      {page === 'about' ? (
+      {page === 'admin' ? (
+        <AdminPage onNavigateHome={() => navigateHomeSection('home')} />
+      ) : page === 'about' ? (
         <AboutPage
           onNavigateHomeSection={navigateHomeSection}
           onNavigateContact={navigateContact}
