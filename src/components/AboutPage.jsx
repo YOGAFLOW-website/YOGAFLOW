@@ -156,15 +156,15 @@ const TEAM_CARDS = [
   {
     id: 'vags-club',
     name: 'Vags Club',
-    role: 'Founding Yoga Partner',
+    role: 'Founding Yoga Partner, Rishikesh',
     image: vagsLogoImg,
     alt: 'Vags Club logo, Founding Yoga Partner of YOGA Flow',
     description:
-      'Vags Club provides certified yoga instructors and partnered with YOGA Flow to record and curate a dataset of over 10 lakh (1 million+) images—training our in-house AI yoga model to recognize good and poor posture with studio-level accuracy.',
+      'Vags Club is a yoga studio based in Rishikesh. Its certified instructors helped YOGA Flow create a dataset of over 10 lakh (1 million+) images, used to train our in-house AI model to recognize good and poor posture.',
     highlights: [
       'Certified yoga instructors guiding every pose',
-      '10 lakh+ (1M+) image dataset for in-house AI training',
-      'Grounded in real Ghaziabad society & studio practice',
+      'Helped create our 10 lakh+ (1M+) image dataset',
+      'Rooted in Rishikesh, the yoga capital of the world',
     ],
     badge: 'Official Partner',
     featured: false,

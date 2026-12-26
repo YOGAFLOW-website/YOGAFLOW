@@ -14,7 +14,7 @@ const DIALOGUE_STEPS = [
     step: '01',
     tag: 'Problem 1 of 4 · Daily Desk Strain',
     quote:
-      '“I sit at work for 7 to 8 hours a day, and my back and neck hurt constantly—yet flying to Rishikesh for authentic teachers isn’t possible.”',
+      '“I sit at work for 7 to 8 hours a day, and my back and neck hurt constantly—yet flying to Rishikesh for authentic yoga teachers isn’t possible.”',
   },
   {
     speaker: 'problem',
@@ -56,7 +56,7 @@ const DIALOGUE_STEPS = [
     step: '07',
     tag: 'Solution 3 of 4 · 10 Lakh+ Images With Vags Club',
     quote:
-      '“With certified Vags Club instructors, we built a dataset of over 10 lakh (1 million+) images so YOGA Flow guides you like a teacher in the room.”',
+      '“Trained on 10 lakh+ images with certified yoga instructors, the YOGA Flow AI model guides you like a teacher in the room.”',
   },
   {
     speaker: 'solution',
